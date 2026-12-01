@@ -1,6 +1,6 @@
 # Portfólio · Gabriel Marques
 
-Portfólio pessoal em React 18, Vite e styled-components. Interface escura com destaque editorial, projeto em evidência e navegação por âncoras.
+Portfólio pessoal em React 18, Vite e styled-components. Interface editorial com seções claras e escuras, cards de vidro e navegação por âncoras que acompanha a rolagem.
 
 ## Desenvolvimento
 
@@ -23,8 +23,11 @@ npm run preview
 - `src/components`: componentes e estilos locais.
 - `src/data/portfolio.js`: conteúdo, tecnologias e navegação.
 - `src/styles`: tema, estilos globais e superfície compartilhada dos cards.
-- `imagens`: imagens existentes do portfólio.
+- `imagens`: retratos WebP com transparência, foto de perfil e favicon.
+- `public/images/autostore`: capturas reais usadas no estudo de caso.
 
-Os filtros foram retirados enquanto há somente um projeto em destaque. A prévia do Aura Glass é uma composição decorativa, não uma captura do projeto; o link leva ao perfil GitHub. Métricas de experiência e entregas foram preservadas do conteúdo original e devem ser confirmadas pelo proprietário antes de publicação.
+AutoStore é o projeto real em destaque, com link para o repositório e capturas do catálogo, filtros, assistente de IA e formulário de interesse. O botão **Mais informações** abre o estudo de caso completo, com desafio, solução, tecnologias e capítulos visuais. As capturas são imagens estáticas. Orbit Workspace e Nexo Studio estão identificados como projetos demonstrativos.
 
-`estilos/`, `script.js` e os componentes antigos `Header`, `Nav` e `Button` foram preservados como legado, fora do fluxo atual. Não há publicação automática.
+As interações de rolagem usam APIs nativas do navegador e respeitam a preferência por movimento reduzido. O retrato alterna avatar e foto pelo cursor em dispositivos compatíveis. Não há dependência de GSAP nem publicação automática.
+
+O perfil informa dois anos de estudos acadêmicos e projetos pessoais, conforme confirmação do proprietário. O destaque fullstack descreve o foco em backend e interfaces; não representa uma contagem de entregas profissionais.

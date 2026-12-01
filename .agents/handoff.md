@@ -94,3 +94,26 @@
 - Thor adicionou WAAPI entrada440ms/12px e saída180ms/6px, presença até saída, inert imediato, reduced instant e transform removido ao fim. Details coordena retorno foco. Visão encontrou flag de foco pendente após reabertura rápida; Thor limpou ao reabrir. Lint/build/diff aprovados.
 - Visão APROVADO FINAL1440x900 e390x844: fechar normal devolve foco; fechar/reabrir50ms e trocar paraOrbit preserva foco seta. Suíte completa animação/reduced/sticky/links/scrollspy passou. Evidências /tmp/visao-case-whole-motion/report.json e focus-fixed.json.
 - Usuário aprovou visual e pediu Capitão América para planejar commits. Delegado planejamento somente leitura; staging/commit/push não autorizados. Próxima ação: apresentar proposta para aprovação explícita.
+
+### Otimização, limpeza e polimento autorizados
+- Usuário aprovou recomendações de auditoria: otimizar retratos, remover legado comprovado sem uso/deps e refinar carrossel/botões/espaçamento. Repo portfolio; edição/verificações autorizadas, Git não solicitado nesta missão.
+- Thor limpeza: removeu Header/Nav, Button, Glow, estilos/, script.js e assets hero-bg/future-line/githubLogo/linkedinLogo/background-color-lines; retirou gsap/@gsap/react package/lock e exceção ESLint script. README atualizado. Retratos PNG substituídos por WebP alpha:4.464.798B para159.840B(-96,42%), avatar967x1200 e real765x1024; imports/dimensões PortraitReveal atualizados. Originais para QA em /tmp/portfolio-portrait-originals/.
+- Thor polimento: resumo projetos fade180ms só ponteiro com DOM/aria imediatos e teclado/reduced instant; botões/cards feedback160/180ms; alturas Sobre/Projetos adaptadas viewport e mobile natural. Arquivos ProjectsSection/index/style, ProjectCarousel/style, ProjectCard/style, AutoStoreCase/style, Details/style.
+- Lint/build/diff/npm ls aprovados. Visão APROVADO1440x900,390x844,reduced e988x745: sem404/console/overflow, revealWebP/teclado/ARIA/cliques rápidos/case/foco/sticky/Dock preservados. Alpha WebP idêntico original redimensionado e visual sem perda perceptível. Evidências /tmp/visao-final-ui/report.json,laptop.json e screenshots; /tmp/visao-final-assets/comparison.png,report.json. Limite Brave headless, sem Safari/aparelho físico/backend.
+- Nenhum commit/push. Próxima ação: revisão do usuário na prévia.
+
+### Revisão editorial com Humanizer
+- Usuário autorizou revisar textos e implementar adições sustentadas. Visão leu Humanizer integral e auditou copy/referências. Perguntas async pendentes: foco vagas/freelas, papel no AutoStore e métricas4/20; esses dados e habilidades preservados, sem claims pessoais novos. Git não autorizado nesta missão.
+- Thor revisou6arquivos: portfolio.js hero direto backend/interface; Hero fallback alinhado; Details Sobre sem repetição e contextual AutoStore, contato email literal/CTA Enviar e-mail, footer; TopBar identificação; index.html metadados; AutoStoreCase descrições observáveis mantendo títulos criativos e fechamento Fechar estudo de caso.
+- Lint/build/diff passaram. Visão APROVADO1440/390/320: sem overflow/erros, email copiável literal/mailto correto, hero sem duplicação, meta/fallback alinhados, abrir/fechar case/foco/Dock preservados. Evidências /tmp/visao-copy-qa/report.json e screenshots.
+- Sem commit/push. Próxima ação: respostas usuário para conteúdo biográfico/métricas e destaque contribuição real.
+
+### Perfil acadêmico e tecnologias (30/11)
+- Usuário confirmou2anos acadêmicos/projetos pessoais; +20 substituído Fullstack/Backend e interfaces. Stack Git,Java,JavaScript,Node.js,React,Styled Components,TypeScript,UI/UX alfabética. Preview4chips e região Technologies expansível com hidden/ARIA/foco/Escape. Mais informações responsivo em798 (169,77x44). README atualizado.
+- Lint/build/diff passaram. Visão aprovado798/390/320/1440, sem overflow/console; teclado/reduced/case/Dock preservados. Evidências /tmp/visao-tech-preview/report.json.
+- Capitão prepara5commits incluindo limpeza/assets/copy anteriores. Sem stage/commit/push; aguarda proposta e aprovação explícita conforme AGENTS.
+
+### Contato e entrada das tecnologias
+- Usuário corrigiu e-mail para gaab23.outlook@gmail.com e pediu CTA topo LinkedIn https://www.linkedin.com/in/gabriel-marques23. Thor atualizou Details/TopBar e entrada Technologies WAAPI300ms opacity/8px só ponteiro, teclado/reduced instant, cleanup sem transform persistente.
+- Lint/build/diff passaram. Visão aprovado991x745/390x844: email literal/mailto/cópia correto, LinkedIn blank/rel/nome acessível, sem colisões/overflow/erros; animação/fechar rápido/foco/reduced dinâmico aprovados. Evidências /tmp/visao-contact-tech-motion/report.json e screenshots. Não navegou externamente LinkedIn.
+- Proposta anterior5commits será atualizada; aguarda aprovação explícita. Nenhum stage/commit/push.
