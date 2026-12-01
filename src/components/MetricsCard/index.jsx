@@ -7,10 +7,11 @@ import {
   StatItem,
   StackSection,
   StackChips,
-  Chip
+  Chip,
+  TechnologiesButton
 } from "./style";
 
-export function MetricsCard({ profile, metrics = [], stack = [], avatarSrc }) {
+export function MetricsCard({ profile, metrics = [], stack = [], avatarSrc, technologiesOpen = false, onTechnologiesToggle, technologiesTriggerRef }) {
   const preventImageAction = (event) => event.preventDefault();
 
   return (
@@ -48,10 +49,15 @@ export function MetricsCard({ profile, metrics = [], stack = [], avatarSrc }) {
         <StackSection aria-labelledby="skills-title">
           <h3 id="skills-title">Tecnologias & habilidades</h3>
           <StackChips>
-            {stack.map((tech, index) => (
-              <Chip key={index}>{tech}</Chip>
+            {stack.slice(0, 4).map((tech) => (
+              <Chip key={tech}>{tech}</Chip>
             ))}
           </StackChips>
+          {onTechnologiesToggle && <TechnologiesButton ref={technologiesTriggerRef} type="button"
+            aria-expanded={technologiesOpen} aria-controls="technologies" onClick={onTechnologiesToggle}>
+            {technologiesOpen ? "Recolher tecnologias" : "Ver todas as tecnologias"}
+            <span aria-hidden="true">{technologiesOpen ? "↑" : "↓"}</span>
+          </TechnologiesButton>}
         </StackSection>
       )}
     </MetricsContainer>

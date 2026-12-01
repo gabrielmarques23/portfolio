@@ -6,19 +6,19 @@ const base = "/images/autostore/";
 const chapters = [
   {
     id: "catalog", label: "Explorar", title: "A escolha começa com clareza.",
-    description: "Um catálogo que reúne veículos, categorias e preços em uma visão direta. O primeiro passo é ajudar a pessoa a entender suas opções.",
+    description: "Os cartões apresentam a foto de cada veículo, seu modelo, categoria e preço inicial. A busca e o filtro ficam acima da lista.",
     detail: "Catálogo de veículos", image: "catalog.jpg", width: 1600, height: 759,
     alt: "Catálogo AutoStore com busca, categorias e cartões de Corolla, Corolla Cross e Hilux.",
   },
   {
     id: "filter", label: "Encontrar", title: "Menos ruído. Opções relevantes.",
-    description: "A busca por modelo e o filtro por categoria encurtam o caminho entre explorar o catálogo e encontrar um veículo que faz sentido.",
+    description: "Com a categoria Sedan selecionada, a lista mostra Corolla, Virtus e HB20S. A busca por modelo permite refinar a seleção.",
     detail: "Busca e categorias", image: "filter.jpg", width: 1600, height: 701,
     alt: "Filtro Sedan selecionado, exibindo os modelos Corolla, Virtus e HB20S.",
   },
   {
     id: "assistant", label: "Conversar", title: "O catálogo também responde.",
-    description: "O assistente de IA usa os dados do catálogo para contextualizar a conversa. Nesta captura, uma pergunta sobre o Corolla recebe informações de disponibilidade, ano e preço.",
+    description: "O assistente de IA usa os dados do catálogo para contextualizar a conversa. Na captura, ele responde à pergunta sobre o Corolla com disponibilidade, ano e preço.",
     detail: "Assistente com contexto", image: "assistant.jpg", width: 1600, height: 857,
     alt: "Busca por Corolla ao lado do assistente AutoStore, que responde uma pergunta sobre o veículo.",
     closeup: "conversation.jpg", closeupWidth: 768, closeupHeight: 435,
@@ -26,7 +26,7 @@ const chapters = [
   },
   {
     id: "interest", label: "Avançar", title: "Da informação ao próximo passo.",
-    description: "A página do veículo reúne especificações e um formulário de interesse. Quem encontrou uma opção pode iniciar o contato sem sair do contexto da escolha.",
+    description: "A página do Corolla reúne especificações e um formulário de interesse, com campos para nome, e-mail ou telefone e uma mensagem opcional.",
     detail: "Detalhes e interesse", image: "details.jpg", width: 1260, height: 1280,
     alt: "Página do Corolla com foto, especificações e formulário para registrar interesse.",
     closeup: "interest.jpg", closeupWidth: 540, closeupHeight: 380,
@@ -163,7 +163,7 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
         }}>
         <div className="information-heading">
           <h3 id="autostore-information-heading">Por dentro do projeto</h3>
-          <button type="button" onClick={onInformationClose}>Fechar informações ↑</button>
+          <button type="button" onClick={onInformationClose}>Fechar estudo de caso ↑</button>
         </div>
         <ProjectInformation project={project} />
       </CaseInformation>}

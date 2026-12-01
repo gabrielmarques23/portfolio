@@ -13,22 +13,22 @@ export const portfolioData = {
     titleSerif: "intenção.",
     titleSuffix: "EXPERIÊNCIAS COM IDENTIDADE",
     description:
-      "Desenvolvo aplicações web que unem engenharia, interfaces cuidadosas e interações que fazem sentido."
+      "Desenvolvo aplicações web, do backend à interface."
   },
 
   metrics: [
-    { label: "Anos de experiência", value: "+4" },
-    { label: "Projetos entregues", value: "+20" }
+    { label: "Estudos acadêmicos e projetos pessoais", value: "2 anos" },
+    { label: "Backend e interfaces", value: "Fullstack" }
   ],
 
   stack: [
-    "React",
+    "Git",
+    "Java",
+    "JavaScript",
     "Node.js",
-    "JavaScript (ES6+)",
-    "TypeScript",
+    "React",
     "Styled Components",
-    "GSAP Motion",
-    "Vite",
+    "TypeScript",
     "UI / UX Design"
   ],
 

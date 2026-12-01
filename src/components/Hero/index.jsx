@@ -73,7 +73,7 @@ export function Hero({ heroData, profileData }) {
   const suffix = heroData?.titleSuffix || "EXPERIÊNCIAS COM IDENTIDADE";
   const description =
     heroData?.description ||
-    "Combinando arquitetura de software sólida, interatividade fluida e direção visual editorial para criar aplicações web que impressionam e performam.";
+    "Desenvolvo aplicações web, do backend à interface.";
 
   return (
     <HeroSection ref={heroRef}>

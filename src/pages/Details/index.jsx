@@ -7,12 +7,20 @@ import { Hero } from "../../components/Hero";
 import { ProjectsSection } from "../../components/ProjectsSection";
 import { AutoStoreCase } from "../../components/AutoStoreCase";
 import { MetricsCard } from "../../components/MetricsCard";
+import { Technologies } from "../../components/Technologies";
 import { portfolioData } from "../../data/portfolio";
 import fotoPerfil from "../../../imagens/fotoPerfil.jpg";
 
 export function Details() {
   const aboutRef = useRef(null);
   const caseStudyTriggerRef = useRef(null);
+  const technologiesTriggerRef = useRef(null);
+  const [technologiesOpen, setTechnologiesOpen] = useState(false);
+  const [animateTechnologies, setAnimateTechnologies] = useState(false);
+  const closeTechnologies = () => {
+    setTechnologiesOpen(false);
+    technologiesTriggerRef.current?.focus();
+  };
   const closeFocusRequested = useRef(false);
   const [autoStoreInfoOpen, setAutoStoreInfoOpen] = useState(() => window.location.hash === "#autostore-case");
   const autoStoreProject = portfolioData.projects.find((project) => project.id === "autostore");
@@ -117,10 +125,16 @@ export function Details() {
                 <small data-about-reveal>Sobre & habilidades</small>
                 <h2 id="about-heading" data-about-reveal>Engenharia e interfaces com identidade.</h2>
                 <p data-about-reveal>{portfolioData.profile.role}, em {portfolioData.profile.location}.</p>
-                <p data-about-reveal>{portfolioData.hero.description}</p>
+                <p data-about-reveal>Neste portfólio, apresento o AutoStore e as interfaces do catálogo, da busca e do atendimento.</p>
                 <a href="#projects" data-about-reveal>Conheça os projetos ↓</a>
               </AboutCopy>
-              <MetricsCard profile={portfolioData.profile} metrics={portfolioData.metrics} stack={portfolioData.stack} avatarSrc={fotoPerfil} />
+              <MetricsCard profile={portfolioData.profile} metrics={portfolioData.metrics} stack={portfolioData.stack} avatarSrc={fotoPerfil}
+                technologiesOpen={technologiesOpen} onTechnologiesToggle={(event) => {
+                  setAnimateTechnologies(event.detail > 0);
+                  setTechnologiesOpen(!technologiesOpen);
+                }}
+                technologiesTriggerRef={technologiesTriggerRef} />
+              <Technologies stack={portfolioData.stack} open={technologiesOpen} animateEntry={animateTechnologies} onClose={closeTechnologies} />
             </AboutContent>
           </AboutSection>
           <ProjectsSection projects={portfolioData.projects} autoStoreInfoOpen={autoStoreInfoOpen}
@@ -131,11 +145,11 @@ export function Details() {
             <ContactContent>
               <small>Contato</small>
               <h2 id="contact-heading">Vamos construir algo juntos?</h2>
-              <p>Converse comigo sobre seu próximo projeto.</p>
-              <a href="mailto:contato.gabmarques@gmail.com">Vamos conversar ↗</a>
+              <p>Escreva para gaab23.outlook@<wbr />gmail.com e me conte sobre a oportunidade ou o projeto.</p>
+              <a href="mailto:gaab23.outlook@gmail.com">Enviar e-mail ↗</a>
             </ContactContent>
           </ContactSection>
-          <Footer><FooterContent><span>{portfolioData.profile.name}</span><span>Desenvolvimento & design</span><a href="https://github.com/gabrielmarques23" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)">GitHub ↗</a></FooterContent></Footer>
+          <Footer><FooterContent><span>{portfolioData.profile.name}</span><span>Desenvolvimento fullstack e interfaces</span><a href="https://github.com/gabrielmarques23" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)">GitHub ↗</a></FooterContent></Footer>
         </MainContent>
       </CanvasFrame>
     </PageContainer>

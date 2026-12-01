@@ -63,13 +63,14 @@ export const StatsGrid = styled.dl`
 `;
 
 export const StatItem = styled.div`
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: .25rem;
   dd {
     margin: 0;
     order: -1;
-    font-size: 1.8rem;
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
     font-weight: 500;
     letter-spacing: -.04em;
   }
@@ -77,6 +78,26 @@ export const StatItem = styled.div`
     font-size: .875rem;
     color: var(--metrics-muted, ${({ theme }) => theme.COLORS.TEXT_COLOR_02});
   }
+`;
+
+export const TechnologiesButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: .45rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--metrics-muted, ${({ theme }) => theme.COLORS.TEXT_COLOR_02});
+  font-size: .875rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
+  span { flex-shrink: 0; }
+  &:hover { color: inherit; }
+  &:focus-visible { outline-color: #075985; }
 `;
 
 export const StackSection = styled.section`
