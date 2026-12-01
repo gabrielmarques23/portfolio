@@ -29,7 +29,7 @@ export const AboutContent = styled.div`
   width: 100%;
   min-width: 0;
   padding: 3rem 4vw;
-  min-height: 900px;
+  min-height: min(900px, 100svh);
   display: grid;
   align-content: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -38,7 +38,7 @@ export const AboutContent = styled.div`
   > aside { --metrics-muted: #475569; --metrics-divider: rgb(20 35 52 / 12%); width: 100%; max-width: 560px; justify-self: end; color: #142334; background: rgb(20 35 52 / 7%); box-shadow: 0 12px 32px -12px rgb(20 35 52 / 18%); }
   > aside::after { border-color: rgb(20 35 52 / 18%); }
   @media (min-width: 900px) { padding: 3rem 10vw; }
-  @media (max-width: 750px) { grid-template-columns: minmax(0, 1fr); > aside { justify-self: center; } }
+  @media (max-width: 750px) { min-height: 0; grid-template-columns: minmax(0, 1fr); > aside { justify-self: center; } }
 `;
 export const AboutCopy = styled.div`
   small { display: inline-block; color: #075985; font-size: .875rem; }

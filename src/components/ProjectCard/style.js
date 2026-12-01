@@ -12,7 +12,8 @@ export const CardContainer = styled.button`
   color: inherit;
   cursor: pointer;
   scroll-snap-align: start;
-  transition: outline-color .2s, transform .2s;
+  transition: outline-color 180ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);
+  @media (prefers-reduced-motion: reduce) { transition: none; }
   outline: 1px solid transparent;
   outline-offset: -1px;
   &[aria-pressed="true"] {

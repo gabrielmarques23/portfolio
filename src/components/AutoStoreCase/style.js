@@ -37,6 +37,8 @@ export const CaseInformation = styled.section`
   .information-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
   .information-heading h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.75rem); }
   button { min-height: 44px; padding: .65rem 1rem; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  button { transition: border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1); }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
   button:hover { border-color: var(--case-accent); }
 `;
 

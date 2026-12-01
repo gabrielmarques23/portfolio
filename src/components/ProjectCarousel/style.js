@@ -49,6 +49,8 @@ export const ArrowButton = styled.button`
   background: ${({ theme }) => theme.COLORS.SURFACE};
   color: inherit;
   cursor: pointer;
-  &:hover { border-color: ${({ theme }) => theme.COLORS.ACCENT}; }
+  transition: border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1);
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+  &:hover:not(:disabled) { border-color: ${({ theme }) => theme.COLORS.ACCENT}; }
   &:disabled { opacity: .4; cursor: default; }
 `;
