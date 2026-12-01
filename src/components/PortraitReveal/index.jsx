@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
-import avatar from "../../../imagens/fotoAvatar.png";
-import realPhoto from "../../../imagens/fotoReal.png";
+import avatar from "../../../imagens/fotoAvatar.webp";
+import realPhoto from "../../../imagens/fotoReal.webp";
 import { Portrait } from "./style";
 
 const TRAIL_LIFETIME = 800;
@@ -134,7 +134,7 @@ export function PortraitReveal({ name }) {
 
   return (
     <Portrait ref={portraitRef} role="img" aria-label={`Retrato de ${name}`}>
-      <img className="portrait-fallback" src={avatar} alt="" aria-hidden="true" draggable="false" width="1856" height="2304" />
+      <img className="portrait-fallback" src={avatar} alt="" aria-hidden="true" draggable="false" width="967" height="1200" />
       <svg className="portrait-trail" viewBox="0 0 500 600" aria-hidden="true">
         <defs>
           <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
