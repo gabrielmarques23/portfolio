@@ -1,24 +1,21 @@
 import { HeaderWrapper, Brand, CtaButton, HeaderInset } from "./style";
 
-export function TopBar({
-  ctaText = "LinkedIn",
-  ctaHref = "https://www.linkedin.com/in/gabriel-marques23"
-}) {
+export function TopBar({ profile, site }) {
   return (
     <HeaderWrapper>
-      <Brand href="#home" aria-label="Gabriel Marques, início">
-        <span className="logo-symbol" aria-hidden="true">GM</span>
+      <Brand href="#home" aria-label={`${profile.name}, início`}>
+        <span className="logo-symbol" aria-hidden="true">{site.monogram}</span>
         <span>
-          Gabriel Marques
-          <small>Fullstack e interfaces</small>
+          {profile.name}
+          <small>{site.brandSubtitle}</small>
         </span>
       </Brand>
       <HeaderInset>
-        <span>PORTFÓLIO</span>
-        Desenvolvimento fullstack e interfaces
+        <span>{site.headerLabel}</span>
+        {site.professionalLabel}
       </HeaderInset>
-      <CtaButton href={ctaHref} target="_blank" rel="noopener noreferrer"
-        aria-label={`${ctaText} (abre em nova aba)`}>{ctaText} ↗</CtaButton>
+      <CtaButton href={site.headerCta.href} target="_blank" rel="noopener noreferrer"
+        aria-label={`${site.headerCta.label} (abre em nova aba)`}>{site.headerCta.label} ↗</CtaButton>
     </HeaderWrapper>
   );
 }

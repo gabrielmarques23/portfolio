@@ -1,151 +1,174 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ProjectCarousel } from "../ProjectCarousel";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { ProjectCard } from "../ProjectCard";
 import { ProjectDetails } from "../ProjectDetails";
-import { Section, SectionContent, SectionHeading, Stage, StageOverview, Summary, ExpandButton } from "./style";
+import { Section, SceneLayer, SectionContent, SectionHeading, Summary, ExpandButton, QueueViewport, QueueItem, Controls, ArrowButton, PositionBar } from "./style";
 
-export function ProjectsSection({ projects = [], autoStoreInfoOpen = false, onAutoStoreInfoChange, caseStudyTriggerRef }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+const CARD_STEP = 270;
+
+function Chevron({ direction }) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <path d={direction === "previous" ? "m15 4-8 8 8 8" : "m9 4 8 8-8 8"} />
+  </svg>;
+}
+
+function ProjectPanel({ project, active, openCaseId, onCaseStudyChange, caseStudyTriggerRef }) {
   const [expanded, setExpanded] = useState(false);
-  const expandRef = useRef(null);
-  const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const stageRef = useRef(null);
-  const summaryRef = useRef(null);
-  const pointerSelection = useRef(false);
-  const animateSelection = useRef(false);
+  const triggerRef = useRef(null);
   const panelId = useId();
-  const project = projects[activeIndex] || projects[0];
-  const hasProject = Boolean(project);
-  const hasCaseInformation = project?.id === "autostore" && Boolean(onAutoStoreInfoChange);
-  const informationExpanded = hasCaseInformation ? autoStoreInfoOpen : expanded;
+  const hasCase = Boolean(project.caseStudy && onCaseStudyChange);
+  const caseId = project.caseStudy?.id;
+  const open = hasCase ? openCaseId === caseId : expanded;
+  const registerTrigger = useCallback((element) => {
+    const previous = triggerRef.current;
+    triggerRef.current = element;
+    if (!hasCase || !caseStudyTriggerRef) return;
+    const triggers = caseStudyTriggerRef.current;
+    if (element) triggers.set(caseId, element);
+    else if (triggers.get(caseId) === previous) triggers.delete(caseId);
+  }, [hasCase, caseId, caseStudyTriggerRef]);
+  useEffect(() => { if (!active) setExpanded(false); }, [active]);
+  const close = () => { setExpanded(false); triggerRef.current?.focus(); };
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const items = [headingRef.current, stageRef.current].map((element, index) => ({
-      element, distance: index === 0 ? 16 : 24, y: 0,
-      opacity: element.style.opacity, transform: element.style.transform,
-    }));
-    let frame = 0;
-    const restore = () => {
-      items.forEach((item) => {
-        item.element.style.opacity = item.opacity;
-        item.element.style.transform = item.transform;
-        item.y = 0;
-      });
-    };
-    const paint = () => {
-      frame = 0;
-      const height = Math.max(1, window.innerHeight);
-      // Subtract our previous translation to keep scroll progress independent of motion.
-      const positions = items.map((item) => item.element.getBoundingClientRect().top - item.y);
-      items.forEach((item, index) => {
-        const focused = item.element.contains(document.activeElement);
-        const progress = focused ? 1 : Math.max(0, Math.min(1,
-          (height * .9 - positions[index]) / (height * .25)));
-        const eased = progress * progress * (3 - 2 * progress);
-        item.y = (1 - eased) * item.distance;
-        item.element.style.opacity = String(eased);
-        item.element.style.transform = `translate3d(0, ${item.y}px, 0)`;
-      });
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const revealFocused = () => {
-      cancelAnimationFrame(frame);
-      paint();
-    };
-    const observer = new ResizeObserver(schedule);
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      section.removeEventListener("focusin", revealFocused);
-      section.removeEventListener("focusout", schedule);
-      restore();
-    };
-    const preferencesChanged = () => {
-      stop();
-      if (reducedMotion.matches) return;
-      window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule);
-      section.addEventListener("focusin", revealFocused);
-      section.addEventListener("focusout", schedule);
-      observer.observe(section);
-      items.forEach((item) => observer.observe(item.element));
-      schedule();
-    };
-    preferencesChanged();
-    reducedMotion.addEventListener("change", preferencesChanged);
-    return () => {
-      stop();
-      reducedMotion.removeEventListener("change", preferencesChanged);
-    };
-  }, [hasProject]);
+  return <Summary hidden={!active} data-project-panel={project.id}>
+    <small>{project.category}</small>
+    {project.demonstration && <span className="project-kind">Conceito fictício</span>}
+    <h3>{project.title}</h3>
+    <p>{project.description}</p>
+    {project.technologies?.length > 0 && <ul aria-label="Tecnologias do projeto">
+      {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+    </ul>}
+    <ExpandButton ref={registerTrigger} type="button" aria-expanded={open}
+      aria-controls={hasCase ? caseId : panelId}
+      onClick={() => hasCase ? onCaseStudyChange(open ? null : project) : setExpanded(!expanded)}>
+      <span>{open ? "Fechar detalhes" : project.featured?.actionLabel || (hasCase ? `Explorar ${project.title}` : "Ver estudo de interface")}</span>
+      <span aria-hidden="true">{open ? "↑" : "↗"}</span>
+    </ExpandButton>
+    <span className="scene-note">{project.demonstration ? "Estudo visual fictício." : "Capturas estáticas do projeto."}</span>
+    {!hasCase && <ProjectDetails project={project} open={expanded} onClose={close} panelId={panelId} compact />}
+  </Summary>;
+}
+
+export function ProjectsSection({ projects = [], selectedProjectId, onProjectSelect, openCaseId = null, onCaseStudyChange, caseStudyTriggerRef }) {
+  const sectionRef = useRef(null);
+  const cardNodes = useRef(new Map());
+  const animations = useRef([]);
+  const transitionVersion = useRef(0);
+  const previousIndex = useRef(null);
+  const motionRequest = useRef(null);
+  const focusSelection = useRef(false);
+  const activeIndex = Math.max(0, projects.findIndex((project) => project.id === selectedProjectId));
+  const project = projects[activeIndex];
 
   useLayoutEffect(() => {
-    if (!animateSelection.current || !summaryRef.current) return;
-    animateSelection.current = false;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return;
-    const animation = summaryRef.current.animate([{ opacity: .65 }, { opacity: 1 }], {
-      duration: 180, easing: "cubic-bezier(.22, 1, .36, 1)",
-    });
-    const finish = () => { if (reducedMotion.matches) animation.finish(); };
-    reducedMotion.addEventListener("change", finish);
-    return () => {
-      animation.cancel();
-      reducedMotion.removeEventListener("change", finish);
+    const section = sectionRef.current;
+    if (!section || !projects.length) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const request = motionRequest.current;
+    const version = ++transitionVersion.current;
+    motionRequest.current = null;
+    const shouldAnimate = Boolean(request?.animate && previousIndex.current !== null && desktop.matches && !reduce.matches);
+    section.dataset.instant = String(!request?.animate || reduce.matches);
+    // Snapshot before cancellation so a new selection starts at the displayed frame.
+    const snapshots = new Map([...cardNodes.current].map(([id, node]) => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+      return [id, matrix.m41];
+    }));
+    animations.current.forEach((animation) => animation.cancel());
+    animations.current = [];
+    for (let index = 0; index < projects.length; index += 1) {
+      const node = cardNodes.current.get(projects[index].id);
+      if (!node) continue;
+      const offset = (index - activeIndex + projects.length) % projects.length;
+      const target = offset === 0 ? -CARD_STEP : (offset - 1) * CARD_STEP;
+      node.style.transform = `translate3d(${target}px, 0, 0)`;
+      delete node.dataset.moving;
+      if (!shouldAnimate) continue;
+      let from = snapshots.get(projects[index].id) ?? target;
+      if (offset > 0 && from <= -230) from = request.direction > 0 ? (projects.length - 1) * CARD_STEP : -CARD_STEP;
+      const to = offset === 0 && request.direction < 0 ? (projects.length - 1) * CARD_STEP : target;
+      node.dataset.moving = "true";
+      const animation = node.animate([
+        { transform: `translate3d(${from}px, 0, 0)` },
+        { transform: `translate3d(${to}px, 0, 0)` },
+      ], { duration: 300, delay: 10, easing: "ease", fill: "backwards" });
+      animation.finished.then(() => {
+        if (transitionVersion.current === version) delete node.dataset.moving;
+      }).catch(() => {});
+      animations.current.push(animation);
+    }
+    previousIndex.current = activeIndex;
+    if (focusSelection.current) {
+      const selected = projects[activeIndex];
+      [...section.querySelectorAll("[data-project-panel]")]
+        .find((panel) => panel.dataset.projectPanel === selected.id)?.querySelector("button")?.focus({ preventScroll: true });
+      focusSelection.current = false;
+    }
+  }, [activeIndex, projects]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stopMotion = () => {
+      if (!media.matches) return;
+      sectionRef.current.dataset.instant = "true";
+      animations.current.forEach((animation) => animation.finish());
     };
-  }, [activeIndex]);
+    media.addEventListener("change", stopMotion);
+    return () => {
+      media.removeEventListener("change", stopMotion);
+      animations.current.forEach((animation) => animation.cancel());
+    };
+  }, []);
 
   if (!project) return null;
+  const select = (index, event, direction) => {
+    if (index === activeIndex) return;
+    const pointer = event?.detail > 0;
+    motionRequest.current = { animate: pointer, direction };
+    sectionRef.current.dataset.instant = String(!pointer || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const cardTrigger = event?.target?.closest("[data-queue-item] button");
+    focusSelection.current = Boolean(cardTrigger && cardTrigger === document.activeElement);
+    onCaseStudyChange?.(null);
+    onProjectSelect?.(projects[index].id);
+  };
+  const step = (direction, event) => select((activeIndex + direction + projects.length) % projects.length, event, direction);
+  const onKeyDown = (event) => {
+    if (!event.target.closest("[data-project-selection]")) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1, event);
+    }
+  };
 
-  const selectProject = (index) => {
-    if (index < 0 || index >= projects.length) return;
-    animateSelection.current = pointerSelection.current && index !== activeIndex;
-    setActiveIndex(index);
-    setExpanded(false);
-    onAutoStoreInfoChange?.(false);
-  };
-  const close = () => {
-    setExpanded(false);
-    expandRef.current?.focus();
-  };
-  return (
-    <Section ref={sectionRef} id="projects" aria-labelledby="projects-heading"
-      onPointerDownCapture={() => { pointerSelection.current = true; }}
-      onKeyDownCapture={() => { pointerSelection.current = false; }}>
-      <SectionContent>
-      <SectionHeading ref={headingRef}><h2 id="projects-heading">Projetos em destaque</h2><p>{projects.every((item) => item.demonstration) ? "Seleção demonstrativa · projetos fictícios" : "Seleção de projetos"}</p></SectionHeading>
-      <Stage ref={stageRef}>
-        <StageOverview>
-        <Summary>
-          <div ref={summaryRef} aria-live="polite" aria-atomic="true">
-            <small>{project.demonstration ? "Exemplo · " : ""}{project.category}</small>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-          </div>
-          <ExpandButton ref={(element) => {
-            expandRef.current = element;
-            if (caseStudyTriggerRef) caseStudyTriggerRef.current = element;
-          }} type="button" aria-expanded={informationExpanded}
-            aria-controls={hasCaseInformation ? "autostore-case" : panelId}
-            onClick={() => hasCaseInformation ? onAutoStoreInfoChange(!autoStoreInfoOpen) : setExpanded(!expanded)}>
-            <span>{informationExpanded ? "Ver menos" : hasCaseInformation ? "Mais informações" : "Ver mais"}</span>
-            <span aria-hidden="true">{informationExpanded ? "↑" : "↓"}</span>
-          </ExpandButton>
-          {project.caseStudy && <a className="case-study-link" href={project.caseStudy} onClick={() => onAutoStoreInfoChange?.(true)}>Conheça a experiência ↘</a>}
-        </Summary>
-        <ProjectCarousel projects={projects} activeIndex={activeIndex} onSelect={selectProject} />
-        </StageOverview>
-        {!hasCaseInformation && <ProjectDetails key={project.id} project={project} open={expanded} onClose={close} panelId={panelId} />}
-      </Stage>
-      </SectionContent>
-    </Section>
-  );
+  return <Section ref={sectionRef} id="projects" aria-labelledby="projects-heading" data-instant="true" onKeyDown={onKeyDown}>
+    <div className="scene-backgrounds" aria-hidden="true">
+      {projects.map((item, index) => <SceneLayer key={item.id} $variant={item.art} $sceneImage={item.sceneImage} data-active={index === activeIndex}>
+        {(item.sceneImage?.src || item.image) && <img src={item.sceneImage?.src || item.image} alt="" loading="lazy" decoding="async" />}
+      </SceneLayer>)}
+    </div>
+    <SectionContent>
+      <SectionHeading><h2 id="projects-heading">Projetos em destaque</h2></SectionHeading>
+      {projects.map((item, index) => <ProjectPanel key={item.id} project={item} active={index === activeIndex}
+        openCaseId={openCaseId} onCaseStudyChange={onCaseStudyChange} caseStudyTriggerRef={caseStudyTriggerRef} />)}
+      <QueueViewport aria-label="Selecionar outro projeto" data-project-selection>
+        {projects.map((item, index) => <QueueItem key={item.id} data-queue-item data-active={index === activeIndex}
+          aria-hidden={index === activeIndex} inert={index === activeIndex ? "" : undefined}
+          ref={(element) => { if (element) cardNodes.current.set(item.id, element); else cardNodes.current.delete(item.id); }}>
+          <ProjectCard project={item} onSelect={(event) => {
+            const distance = (index - activeIndex + projects.length) % projects.length;
+            select(index, event, distance <= projects.length / 2 ? 1 : -1);
+          }} />
+        </QueueItem>)}
+      </QueueViewport>
+      <Controls data-project-selection>
+        <div className="arrows">
+          <ArrowButton type="button" aria-label="Projeto anterior" onClick={(event) => step(-1, event)} disabled={projects.length < 2}><Chevron direction="previous" /></ArrowButton>
+          <ArrowButton type="button" aria-label="Próximo projeto" onClick={(event) => step(1, event)} disabled={projects.length < 2}><Chevron direction="next" /></ArrowButton>
+        </div>
+        <PositionBar aria-hidden="true"><span style={{ transform: `scaleX(${(activeIndex + 1) / projects.length})` }} /></PositionBar>
+        <span className="position" aria-hidden="true">{String(activeIndex + 1).padStart(2, "0")}</span>
+        <span className="sr-only" aria-live="polite" aria-atomic="true">Projeto {activeIndex + 1} de {projects.length}: {project.title}.</span>
+      </Controls>
+    </SectionContent>
+  </Section>;
 }

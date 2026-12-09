@@ -2,57 +2,31 @@ import { useEffect, useRef, useState } from "react";
 import { ProjectInformation } from "../ProjectDetails";
 import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter } from "./style";
 
-const base = "/images/autostore/";
-const chapters = [
-  {
-    id: "catalog", label: "Explorar", title: "A escolha começa com clareza.",
-    description: "Os cartões apresentam a foto de cada veículo, seu modelo, categoria e preço inicial. A busca e o filtro ficam acima da lista.",
-    detail: "Catálogo de veículos", image: "catalog.jpg", width: 1600, height: 759,
-    alt: "Catálogo AutoStore com busca, categorias e cartões de Corolla, Corolla Cross e Hilux.",
-  },
-  {
-    id: "filter", label: "Encontrar", title: "Menos ruído. Opções relevantes.",
-    description: "Com a categoria Sedan selecionada, a lista mostra Corolla, Virtus e HB20S. A busca por modelo permite refinar a seleção.",
-    detail: "Busca e categorias", image: "filter.jpg", width: 1600, height: 701,
-    alt: "Filtro Sedan selecionado, exibindo os modelos Corolla, Virtus e HB20S.",
-  },
-  {
-    id: "assistant", label: "Conversar", title: "O catálogo também responde.",
-    description: "O assistente de IA usa os dados do catálogo para contextualizar a conversa. Na captura, ele responde à pergunta sobre o Corolla com disponibilidade, ano e preço.",
-    detail: "Assistente com contexto", image: "assistant.jpg", width: 1600, height: 857,
-    alt: "Busca por Corolla ao lado do assistente AutoStore, que responde uma pergunta sobre o veículo.",
-    closeup: "conversation.jpg", closeupWidth: 768, closeupHeight: 435,
-    closeupAlt: "Detalhe da conversa: o assistente informa que há um Toyota Corolla 2026 a partir de 160 mil reais.",
-  },
-  {
-    id: "interest", label: "Avançar", title: "Da informação ao próximo passo.",
-    description: "A página do Corolla reúne especificações e um formulário de interesse, com campos para nome, e-mail ou telefone e uma mensagem opcional.",
-    detail: "Detalhes e interesse", image: "details.jpg", width: 1260, height: 1280,
-    alt: "Página do Corolla com foto, especificações e formulário para registrar interesse.",
-    closeup: "interest.jpg", closeupWidth: 540, closeupHeight: 380,
-    closeupAlt: "Detalhe do formulário com nome, e-mail ou telefone, mensagem opcional e botão Enviar interesse.",
-  },
-];
-
 function ChapterCapture({ chapter, decorative = false }) {
   return (
-    <Capture $variant={chapter.id}>
-      <img className="capture-overview" src={`${base}${chapter.image}`} alt={decorative ? "" : chapter.alt}
-        width={chapter.width} height={chapter.height} loading="lazy" decoding="async" />
-      {chapter.closeup && <img className="capture-closeup" src={`${base}${chapter.closeup}`}
-        alt={decorative ? "" : chapter.closeupAlt} width={chapter.closeupWidth} height={chapter.closeupHeight}
+    <Capture $variant={chapter.layout}>
+      <img className="capture-overview" src={chapter.image.src} alt={decorative ? "" : chapter.image.alt}
+        width={chapter.image.width} height={chapter.image.height} loading="lazy" decoding="async" />
+      {chapter.closeup && <img className="capture-closeup" src={chapter.closeup.src}
+        alt={decorative ? "" : chapter.closeup.alt} width={chapter.closeup.width} height={chapter.closeup.height}
         loading="lazy" decoding="async" />}
     </Capture>
   );
 }
 
-export function AutoStoreCase({ project, informationOpen = false, onInformationClose, onCloseComplete }) {
+export function ProjectCaseStudy({ project, open = false, onClose, onCloseComplete }) {
+  const { caseStudy } = project;
+  const { chapters } = caseStudy;
+  const headingId = `${caseStudy.id}-heading`;
+  const informationId = `${caseStudy.id}-information`;
+  const informationHeadingId = `${informationId}-heading`;
+  const footerLink = project.links?.find((link) => /^https?:\/\//.test(link.href));
   const sectionRef = useRef(null);
-  const [rendered, setRendered] = useState(informationOpen);
+  const [rendered, setRendered] = useState(open);
 
   useEffect(() => {
-    if (informationOpen) setRendered(true);
-  }, [informationOpen]);
+    if (open) setRendered(true);
+  }, [open]);
 
   useEffect(() => {
     if (!rendered) return;
@@ -61,7 +35,7 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
     let animation;
     let cancelled = false;
     const frame = requestAnimationFrame(() => {
-      if (informationOpen) {
+      if (open) {
         section.focus({ preventScroll: true });
         section.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
         if (!reducedMotion.matches) {
@@ -74,7 +48,7 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
         const finishClose = () => {
           if (cancelled) return;
           setRendered(false);
-          onCloseComplete?.();
+          onCloseComplete?.(caseStudy.id);
         };
         if (reducedMotion.matches) finishClose();
         else {
@@ -94,7 +68,7 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
       animation?.cancel();
       reducedMotion.removeEventListener("change", finishMotion);
     };
-  }, [informationOpen, rendered, onCloseComplete]);
+  }, [open, rendered, onCloseComplete, caseStudy.id]);
 
   useEffect(() => {
     if (!rendered) return;
@@ -102,6 +76,7 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
     const media = window.matchMedia("(min-width: 1001px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)");
     const steps = [...section.querySelectorAll("[data-case-step]")];
     const scenes = [...section.querySelectorAll("[data-case-scene]")];
+    const focusIndex = chapters.findIndex((chapter) => chapter.layout === "focus");
     let frame = 0;
     let active = -1;
 
@@ -116,8 +91,9 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
         steps.forEach((step, index) => { step.dataset.active = String(index === next); });
         active = next;
       }
-      const progress = Math.max(0, Math.min(1, (midpoint - bounds[2].top) / (bounds[2].height * .65)));
-      section.style.setProperty("--conversation-progress", progress);
+      const focusBounds = bounds[focusIndex];
+      const progress = focusBounds ? Math.max(0, Math.min(1, (midpoint - focusBounds.top) / Math.max(1, focusBounds.height * .65))) : 1;
+      section.style.setProperty("--focus-progress", progress);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
     const stop = () => {
@@ -126,12 +102,12 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       delete section.dataset.motion;
-      section.style.removeProperty("--conversation-progress");
+      section.style.removeProperty("--focus-progress");
       active = -1;
     };
     const configure = () => {
       stop();
-      if (!media.matches) return;
+      if (!media.matches || chapters.length === 0) return;
       section.dataset.motion = "true";
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
@@ -140,37 +116,37 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
     configure();
     media.addEventListener("change", configure);
     return () => { stop(); media.removeEventListener("change", configure); };
-  }, [rendered]);
+  }, [rendered, chapters]);
 
   return (
-    <CaseSection ref={sectionRef} id="autostore-case" hidden={!rendered}
-      aria-hidden={!informationOpen} inert={informationOpen ? undefined : ""} tabIndex={-1}
-      aria-labelledby="autostore-heading" onKeyDown={(event) => {
-        if (event.key === "Escape") { event.preventDefault(); onInformationClose?.(); }
+    <CaseSection ref={sectionRef} id={caseStudy.id} hidden={!rendered}
+      aria-hidden={!open} inert={open ? undefined : ""} tabIndex={-1}
+      aria-labelledby={headingId} onKeyDown={(event) => {
+        if (event.key === "Escape") { event.preventDefault(); onClose?.(project); }
       }}>
       <CaseHeader>
         <div>
-          <span className="case-label">AutoStore · estudo de caso</span>
-          <h2 id="autostore-heading">Do catálogo ao interesse.<br /><em>Uma conversa no caminho.</em></h2>
-          <p>Busca, informação e atendimento em uma jornada de escolha de veículos.</p>
+          <span className="case-label">{caseStudy.label}</span>
+          <h2 id={headingId}>{caseStudy.title}{caseStudy.accentTitle && <><br /><em>{caseStudy.accentTitle}</em></>}</h2>
+          <p>{caseStudy.description}</p>
         </div>
-        <img src={`${base}logo.png`} alt="AutoStore" width="732" height="258" loading="lazy" />
+        {caseStudy.logo && <img src={caseStudy.logo.src} alt={caseStudy.logo.alt} width={caseStudy.logo.width} height={caseStudy.logo.height} loading="lazy" />}
       </CaseHeader>
 
-      {project && <CaseInformation id="autostore-information" aria-labelledby="autostore-information-heading"
+      {project && <CaseInformation id={informationId} aria-labelledby={informationHeadingId}
         onKeyDown={(event) => {
-          if (event.key === "Escape") { event.preventDefault(); onInformationClose?.(); }
+          if (event.key === "Escape") { event.preventDefault(); onClose?.(project); }
         }}>
         <div className="information-heading">
-          <h3 id="autostore-information-heading">Por dentro do projeto</h3>
-          <button type="button" onClick={onInformationClose}>Fechar estudo de caso ↑</button>
+          <h3 id={informationHeadingId}>Por dentro do projeto</h3>
+          <button type="button" onClick={() => onClose?.(project)}>Fechar estudo de caso ↑</button>
         </div>
         <ProjectInformation project={project} />
       </CaseInformation>}
 
       <Journey>
         <VisualStage aria-hidden="true">
-          <div className="visual-caption"><span>AutoStore</span><span>Capturas do projeto</span></div>
+          <div className="visual-caption"><span>{project.title}</span><span>Capturas do projeto</span></div>
           <div className="visual-window">
             {chapters.map((chapter, index) => <Scene key={chapter.id} data-case-scene data-active={index === 0}>
               <ChapterCapture chapter={chapter} decorative />
@@ -180,7 +156,7 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
           <p className="visual-note">Interface apresentada em imagens estáticas.</p>
         </VisualStage>
         <Steps>
-          {chapters.map((chapter) => <Step key={chapter.id} data-case-step $peak={chapter.id === "assistant"}>
+          {chapters.map((chapter) => <Step key={chapter.id} data-case-step $peak={chapter.emphasis}>
             <div className="step-copy">
               <span className="step-label">{chapter.label}</span>
               <h3>{chapter.title}</h3>
@@ -195,8 +171,8 @@ export function AutoStoreCase({ project, informationOpen = false, onInformationC
       </Journey>
 
       <CaseFooter>
-        <div><h3>Interface e engenharia na mesma jornada.</h3><p>Next.js, TypeScript, Prisma, PostgreSQL e Google Gemini.</p></div>
-        <a href="https://github.com/gabrielmarques23/AutoStore" target="_blank" rel="noopener noreferrer">Explorar o código ↗<span className="sr-only"> (abre em nova aba)</span></a>
+        <div><h3>{caseStudy.footer?.title}</h3><p>{project.technologies?.join(", ")}.</p></div>
+        {footerLink && <a href={footerLink.href} target="_blank" rel="noopener noreferrer">{caseStudy.footer?.linkLabel || footerLink.label} ↗<span className="sr-only"> (abre em nova aba)</span></a>}
       </CaseFooter>
     </CaseSection>
   );

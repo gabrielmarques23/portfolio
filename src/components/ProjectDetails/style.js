@@ -14,14 +14,15 @@ export const DisclosureBody = styled.div`
 `;
 export const DetailPanel = styled.div`
   width: 100%;
-  padding: clamp(1.25rem, 4vw, 3rem);
+  padding: ${({ $compact }) => $compact ? "1.25rem" : "clamp(1.25rem, 4vw, 3rem)"};
   border-top: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT};
   overflow-wrap: anywhere;
 `;
 export const DetailHeading = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: ${({ $compact }) => $compact ? "flex-start" : "center"};
+  flex-direction: ${({ $compact }) => $compact ? "column" : "row"};
   gap: 1.5rem;
   small { color: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
   h3 { margin: .5rem 0 0; font-size: clamp(1.5rem, 3vw, 2rem); }
@@ -36,8 +37,8 @@ export const DetailVisual = styled.figure`
 `;
 export const Columns = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: ${({ $compact }) => $compact ? "minmax(0, 1fr)" : "repeat(3, minmax(0, 1fr))"};
+  gap: ${({ $compact }) => $compact ? "1.5rem" : "2rem"};
   h4 { margin: 0 0 .65rem; font-size: 1rem; }
   p, ul { margin: 0; color: ${({ theme }) => theme.COLORS.TEXT_COLOR_02}; font-size: 1rem; }
   ul { padding-left: 1.2rem; }

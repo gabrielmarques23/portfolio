@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const PageContainer = styled.main`
+export const PageContainer = styled.div`
   position: relative;
   min-height: 100vh;
   width: 100%;
@@ -8,10 +8,21 @@ export const PageContainer = styled.main`
   .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; padding: 1rem; border-radius: 12px; background: #18181c; transform: translateY(-200%); }
   .skip-link:focus { transform: translateY(0); }
 `;
-export const MainContent = styled.div`
+export const MainContent = styled.main`
   position: relative;
   width: 100%;
   min-width: 0;
+`;
+export const HeaderLayer = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+`;
+export const HeaderSpace = styled.div`
+  height: var(--topbar-height, 100px);
+  @media (max-width: 900px) { height: var(--topbar-height, 90px); }
 `;
 export const HeroEnvironment = styled.div`
   position: relative;
