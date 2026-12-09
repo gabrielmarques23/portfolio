@@ -37,6 +37,8 @@ export const CaseInformation = styled.section`
   .information-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
   .information-heading h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.75rem); }
   button { min-height: 44px; padding: .65rem 1rem; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  button { transition: border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1); }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
   button:hover { border-color: var(--case-accent); }
 `;
 
@@ -76,11 +78,11 @@ export const Capture = styled.div`
     height: 100%;
     border-radius: 0;
     .capture-overview { width: 100%; height: 100%; object-fit: contain; padding: 1rem 1rem 3rem; }
-    ${({ $variant }) => $variant === "assistant" && `
+    ${({ $variant }) => $variant === "focus" && `
       .capture-overview { opacity: .32; }
-      .capture-closeup { position: absolute; width: 88%; left: 6%; top: 16%; margin: 0; transform: translateY(calc(10px * (1 - var(--conversation-progress, 0)))) scale(calc(.96 + .04 * var(--conversation-progress, 0))); transform-origin: center; box-shadow: 0 16px 40px rgb(0 0 0 / 30%); }
+      .capture-closeup { position: absolute; width: 88%; left: 6%; top: 16%; margin: 0; transform: translateY(calc(10px * (1 - var(--focus-progress, 0)))) scale(calc(.96 + .04 * var(--focus-progress, 0))); transform-origin: center; box-shadow: 0 16px 40px rgb(0 0 0 / 30%); }
     `}
-    ${({ $variant }) => $variant === "interest" && `
+    ${({ $variant }) => $variant === "detail" && `
       .capture-overview { width: 62%; object-position: center top; }
       .capture-closeup { position: absolute; width: 60%; right: 3%; bottom: 14%; margin: 0; box-shadow: 0 16px 40px rgb(0 0 0 / 30%); }
     `}

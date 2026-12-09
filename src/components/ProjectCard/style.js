@@ -1,52 +1,52 @@
-import styled from "styled-components";
-import { cardSurface } from "../../styles/glass";
+import styled, { css } from "styled-components";
 
-export const CardContainer = styled.button`
-  ${cardSurface}
-  flex: 0 0 195px;
-  padding: 0;
-  --glass-radius: 20px;
-  overflow: clip;
-  overflow-clip-margin: 1px;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-  scroll-snap-align: start;
-  transition: outline-color .2s, transform .2s;
-  outline: 1px solid transparent;
-  outline-offset: -1px;
-  &[aria-pressed="true"] {
-    outline-color: ${({ theme }) => theme.COLORS.ACCENT};
-    transform: translateY(-4px);
-  }
-  &:hover { outline-color: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
-  &:focus-visible { outline: 2px solid ${({ theme }) => theme.COLORS.ACCENT}; outline-offset: 5px; }
-  @media (max-width: 750px) {
-    flex-basis: min(clamp(210px, 40vw, 240px), calc(100% - 8px));
-    > div:first-child { height: clamp(185px, 34vw, 200px); }
-  }
-`;
-
-export const CardArt = styled.div`
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 170px;
-  overflow: hidden;
+export const projectArtSurface = css`
   background: ${({ $variant }) => $variant === "orbit"
     ? "repeating-radial-gradient(ellipse at 60% 80%, #193b5c 0 14px, #101e2c 15px 30px)"
     : $variant === "nexo"
       ? "repeating-linear-gradient(135deg, #101e2c 0 30px, #193b5c 31px 60px)"
       : "radial-gradient(circle at 30% 10%, #3B9EFF, #193b5c 55%, #101e2c)"};
-  span { font: italic 400 110px 'Creato Display', system-ui, sans-serif; color: #d4ebff; }
-  img { width: 100%; height: 100%; object-fit: cover; }
 `;
-
-export const CardCopy = styled.span`
+export const CardContainer = styled.button`
+  position: relative;
+  display: block;
+  width: 230px;
+  height: 350px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: clip;
+  color: ${({ theme }) => theme.COLORS.TEXT_COLOR_01};
+  background: ${({ theme }) => theme.COLORS.BACKGROUND_900};
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -16px rgb(0 0 0 / 50%);
+  transition: box-shadow 200ms ease 15ms;
+  &::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(8 15 24 / 96%) 0%, rgb(8 15 24 / 66%) 25%, transparent 62%); }
+  > div { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &:focus-visible { outline: 2px solid ${({ theme }) => theme.COLORS.ACCENT}; outline-offset: 5px; }
+  @media (hover: hover) and (pointer: fine) { &:hover { box-shadow: 0 18px 32px -16px rgb(0 0 0 / 60%); } }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+`;
+export const CardArt = styled.div`
+  ${projectArtSurface}
+  position: relative;
   display: grid;
-  gap: .4rem;
-  padding: 1rem;
-  small { font-size: .75rem; color: ${({ theme }) => theme.COLORS.TEXT_COLOR_02}; }
-  strong { font-size: 1rem; font-weight: 500; }
-  @media (max-width: 750px) { small { font-size: .875rem; } }
+  place-items: center;
+  height: 170px;
+  overflow: hidden;
+  span { font: italic 400 110px 'Creato Display', system-ui, sans-serif; color: #d4ebff; }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: 25% center; }
+`;
+export const CardCopy = styled.span`
+  position: absolute;
+  z-index: 1;
+  left: 24px;
+  right: 20px;
+  bottom: 28px;
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+  small { font-size: .75rem; line-height: 1.5; }
+  strong { font-size: 1.45rem; font-weight: 700; line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; }
 `;

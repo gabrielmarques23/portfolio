@@ -1,15 +1,13 @@
 import { CardContainer, CardArt, CardCopy } from "./style";
 
-export function ProjectCard({ project, selected, onSelect, buttonRef }) {
-  return (
-    <CardContainer ref={buttonRef} type="button" aria-pressed={selected} onClick={onSelect}>
-      <CardArt $variant={project.art} aria-hidden="true">
-        {project.image ? <img src={project.image} alt="" loading="lazy" /> : <span>{project.title.slice(0, 1)}</span>}
-      </CardArt>
-      <CardCopy>
-        <small>{project.category}{project.demonstration ? " · Exemplo" : ""}</small>
-        <strong>{project.title}</strong>
-      </CardCopy>
-    </CardContainer>
-  );
+export function ProjectCard({ project, onSelect }) {
+  return <CardContainer type="button" onClick={onSelect} aria-label={`Selecionar projeto ${project.title}`}>
+    <CardArt $variant={project.art} aria-hidden="true">
+      {project.image ? <img src={project.image} alt="" loading="lazy" decoding="async" /> : <span>{project.title.slice(0, 1)}</span>}
+    </CardArt>
+    <CardCopy>
+      <small>{project.demonstration ? "Conceito fictício" : project.category}</small>
+      <strong>{project.title}</strong>
+    </CardCopy>
+  </CardContainer>;
 }

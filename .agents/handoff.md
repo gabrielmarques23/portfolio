@@ -94,3 +94,55 @@
 - Thor adicionou WAAPI entrada440ms/12px e saída180ms/6px, presença até saída, inert imediato, reduced instant e transform removido ao fim. Details coordena retorno foco. Visão encontrou flag de foco pendente após reabertura rápida; Thor limpou ao reabrir. Lint/build/diff aprovados.
 - Visão APROVADO FINAL1440x900 e390x844: fechar normal devolve foco; fechar/reabrir50ms e trocar paraOrbit preserva foco seta. Suíte completa animação/reduced/sticky/links/scrollspy passou. Evidências /tmp/visao-case-whole-motion/report.json e focus-fixed.json.
 - Usuário aprovou visual e pediu Capitão América para planejar commits. Delegado planejamento somente leitura; staging/commit/push não autorizados. Próxima ação: apresentar proposta para aprovação explícita.
+
+### Otimização, limpeza e polimento autorizados
+- Usuário aprovou recomendações de auditoria: otimizar retratos, remover legado comprovado sem uso/deps e refinar carrossel/botões/espaçamento. Repo portfolio; edição/verificações autorizadas, Git não solicitado nesta missão.
+- Thor limpeza: removeu Header/Nav, Button, Glow, estilos/, script.js e assets hero-bg/future-line/githubLogo/linkedinLogo/background-color-lines; retirou gsap/@gsap/react package/lock e exceção ESLint script. README atualizado. Retratos PNG substituídos por WebP alpha:4.464.798B para159.840B(-96,42%), avatar967x1200 e real765x1024; imports/dimensões PortraitReveal atualizados. Originais para QA em /tmp/portfolio-portrait-originals/.
+- Thor polimento: resumo projetos fade180ms só ponteiro com DOM/aria imediatos e teclado/reduced instant; botões/cards feedback160/180ms; alturas Sobre/Projetos adaptadas viewport e mobile natural. Arquivos ProjectsSection/index/style, ProjectCarousel/style, ProjectCard/style, AutoStoreCase/style, Details/style.
+- Lint/build/diff/npm ls aprovados. Visão APROVADO1440x900,390x844,reduced e988x745: sem404/console/overflow, revealWebP/teclado/ARIA/cliques rápidos/case/foco/sticky/Dock preservados. Alpha WebP idêntico original redimensionado e visual sem perda perceptível. Evidências /tmp/visao-final-ui/report.json,laptop.json e screenshots; /tmp/visao-final-assets/comparison.png,report.json. Limite Brave headless, sem Safari/aparelho físico/backend.
+- Nenhum commit/push. Próxima ação: revisão do usuário na prévia.
+
+### Revisão editorial com Humanizer
+- Usuário autorizou revisar textos e implementar adições sustentadas. Visão leu Humanizer integral e auditou copy/referências. Perguntas async pendentes: foco vagas/freelas, papel no AutoStore e métricas4/20; esses dados e habilidades preservados, sem claims pessoais novos. Git não autorizado nesta missão.
+- Thor revisou6arquivos: portfolio.js hero direto backend/interface; Hero fallback alinhado; Details Sobre sem repetição e contextual AutoStore, contato email literal/CTA Enviar e-mail, footer; TopBar identificação; index.html metadados; AutoStoreCase descrições observáveis mantendo títulos criativos e fechamento Fechar estudo de caso.
+- Lint/build/diff passaram. Visão APROVADO1440/390/320: sem overflow/erros, email copiável literal/mailto correto, hero sem duplicação, meta/fallback alinhados, abrir/fechar case/foco/Dock preservados. Evidências /tmp/visao-copy-qa/report.json e screenshots.
+- Sem commit/push. Próxima ação: respostas usuário para conteúdo biográfico/métricas e destaque contribuição real.
+
+### Perfil acadêmico e tecnologias (30/11)
+- Usuário confirmou2anos acadêmicos/projetos pessoais; +20 substituído Fullstack/Backend e interfaces. Stack Git,Java,JavaScript,Node.js,React,Styled Components,TypeScript,UI/UX alfabética. Preview4chips e região Technologies expansível com hidden/ARIA/foco/Escape. Mais informações responsivo em798 (169,77x44). README atualizado.
+- Lint/build/diff passaram. Visão aprovado798/390/320/1440, sem overflow/console; teclado/reduced/case/Dock preservados. Evidências /tmp/visao-tech-preview/report.json.
+- Capitão prepara5commits incluindo limpeza/assets/copy anteriores. Sem stage/commit/push; aguarda proposta e aprovação explícita conforme AGENTS.
+
+### Contato e entrada das tecnologias
+- Usuário corrigiu e-mail para gaab23.outlook@gmail.com e pediu CTA topo LinkedIn https://www.linkedin.com/in/gabriel-marques23. Thor atualizou Details/TopBar e entrada Technologies WAAPI300ms opacity/8px só ponteiro, teclado/reduced instant, cleanup sem transform persistente.
+- Lint/build/diff passaram. Visão aprovado991x745/390x844: email literal/mailto/cópia correto, LinkedIn blank/rel/nome acessível, sem colisões/overflow/erros; animação/fechar rápido/foco/reduced dinâmico aprovados. Evidências /tmp/visao-contact-tech-motion/report.json e screenshots. Não navegou externamente LinkedIn.
+- Proposta anterior5commits será atualizada; aguarda aprovação explícita. Nenhum stage/commit/push.
+
+### Refatoração estrutural e proposta de identidade
+- Usuário autorizou centralizar conteúdo, generalizar cases e corrigir main; perguntou proposta menos genérica. Estranho definiu contrato dados; Tony sugeriu AutoStore destaque editorial assimétrico com captura+janela IA e conceitos secundários. Proposta visual não implementada nesta rodada.
+- Thor centralizou site/about/contact/footer/metadados/caseStudy em portfolio.js, criou ProjectCaseStudy genérico substituindo AutoStoreCase, openCaseId/map/hash/foco e layouts por dados sem índice fixo; TopBar/Dock/Footer fora único main, cabeçalho absoluto+spacerResizeObserver preserva fundo. README atualizado; lint/build/diff/invariantes aprovados.
+- Visão aprovado991/320/798/1440: landmarks/IDs,topo+resize,tech/Dock,case/foco/Escape/interrupção/reload/reduced/sticky sem404/console/overflow. Fixture segundo caseIDqa-single-case com1capítulo focus índice0 e hashcold/reload aprovada. Metas dev/dist resolvidas. Evidências /tmp/visao-structure-refactor/report.json,font-probe.json e /tmp/visao-generic-case-fixture/report.json.
+- Limites: baseline screenshots anterior indisponível, sem diffpixel; carga320 tem troca fontes cabeçalho135->90 e ajuste umframe, não atribuída àrefatoração. Fixture deep-link segundo case abre correto mas seleção carrossel permanece primeiro, observação futura.
+- Sem commit/push. Próxima ação usuário avaliar proposta visual editorial para reduzir impressão genérica.
+
+### Projetos editoriais (identidade aprovada)
+- Usuário aprovou proposta Tony: destaque AutoStore catálogo amplo+janelaIA e conceitos menores. Thor implementou featured por dados, CTAúnicoExplorarAutoStore, Estudos interface conceitos fictícios e expansões independentes; mobile empilha e<=600chatfluxo. Removeu ProjectCarousel órfão e atualizou README. Sem redesign hero/sobre/contato.
+- Visão encontrou foco cold/reload semtrigger: corrigido MapcaseIdDOM montagem, validado1440/390 e fixturesegundocase1capítulo retorna cardcorreto. Encontrou detalhesconceitos991estreitos+captioncoberta: modo compacto1col/headerstack exclusivo conceitos e captionfaixasuperior corrigiram.
+- Lint/build/diff passaram. Visão aprovado1440/991/798/390/320: layout/imagens/CTA/teclado/ARIA/reduced/landmarks/semoverflow/console; retestes foco e2visuais aprovados. Evidências /tmp/visao-projects-editorial/report.json,focus-retest.json,visual-retest.json e screenshots fixed.
+- Sem commit/push. Próxima ação revisão usuário composição editorial.
+
+### Projetos Globe Express (07/12)
+- Usuário pediu reprodução seçãoProjetos https://globe-express.netlify.app/ +captura /Users/gabmarques/Documents/Projetos/inspiracoes/globe-express-print.png, preservandoExplorar/case e passoapasso agentes. Configsatuais lidas; Tony criou docs/design/projects-globe/spec-design.md e prompts-imagens.md após medir sitevivo1280/2560/390 e transição. Captura2x: cards230x350CSS/gap40/passo270; nextfila300msdelay10 e fundo400delay100.
+- Estranho separou seleção/aberturacase; Thor declarou arquivos anteseditar e implementou ProjectsSection cena fullbleed/fila, ProjectCardtall, índiceDetails/hash/triggerMap, README.3projetos emciclo ativo+2restantes sem cópias. Mobile<=900semfila CTA/setascontador/safe96. Semautoplay/wheel/deps/assetsnovos,conceitosfictícios visíveis.
+- Diferenças registradas: margemtexto104vsref65 paraDock;2cards não terceiroinventado;tipografia/paleta/assetsportfolio;crossfade3camadaspersistentes;easeaproximada. Semalterarhero/sobre/contato.
+- Lint/build/diff Thor aprovados. Visão aprovado1280/1440/798/390/320: geometria230x350gap40 y+1borda;framesintermediários/tempos/rapidreverse/latestwins/keyboardreducedinstant;casecoldreload/focoretorno/trocaseleção/conceitosEscape e semoverflow/console. Evidências /tmp/visao-globe/report.json,functional.json e framespng. LimitesBraveheadless,tempo screenshotaproximado;duração código eDOMmedidos.
+- Nenhumcommit/push. PropostaGit anterior nãoaprovada e desatualizada por esta missão. Próximaação revisão visual usuário e novo planoGit se solicitado.
+
+### Sombras dos cards e proposta de rodapé (08/12)
+- Tony identificou o recorte da sombra nos cards. Thor ampliou a área vertical de pintura em src/components/ProjectsSection/style.js e suavizou as sombras em src/components/ProjectCard/style.js. Lint, build e diff check passaram. Visão aprovou repouso, hover, foco e transição em 1147×826 e 1280×645 e confirmou a fila oculta sem overflow em 390px. Evidências em /tmp/visao-shadow/report.json.
+- Proposta para o rodapé: faixa clara com nome, identificação profissional, GitHub, LinkedIn e Voltar ao início. Escopo atual: estilos dos cards, QA e proposta de rodapé. Nenhuma operação Git.
+
+### Fundo centralizado do AutoStore
+- Usuário forneceu imagem-autostore.jpeg como fundo da cena AutoStore de Projetos. Tony confirmou enquadramento central. Thor copiou o JPEG sem alterações para public/images/autostore/brand-scene.jpeg e configurou sceneImage em portfolio.js. ProjectsSection centraliza a imagem inteira sobre preto, com tratamento móvel apenas nesta cena. Capturas do card e do case preservadas.
+- Lint, build e diff check passaram. Sem operações Git.
+- Visão aprovou o enquadramento central em 1078×949 e 390px, a legibilidade e a troca de cena. Os elementos da interface ficam à frente da marca de fundo. As capturas originais permanecem no estudo de caso. Evidências em /tmp/visao-brand/report.json e imagens 1078.png e 390.png.

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const PageContainer = styled.main`
+export const PageContainer = styled.div`
   position: relative;
   min-height: 100vh;
   width: 100%;
@@ -8,10 +8,21 @@ export const PageContainer = styled.main`
   .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; padding: 1rem; border-radius: 12px; background: #18181c; transform: translateY(-200%); }
   .skip-link:focus { transform: translateY(0); }
 `;
-export const MainContent = styled.div`
+export const MainContent = styled.main`
   position: relative;
   width: 100%;
   min-width: 0;
+`;
+export const HeaderLayer = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+`;
+export const HeaderSpace = styled.div`
+  height: var(--topbar-height, 100px);
+  @media (max-width: 900px) { height: var(--topbar-height, 90px); }
 `;
 export const HeroEnvironment = styled.div`
   position: relative;
@@ -29,7 +40,7 @@ export const AboutContent = styled.div`
   width: 100%;
   min-width: 0;
   padding: 3rem 4vw;
-  min-height: 900px;
+  min-height: min(900px, 100svh);
   display: grid;
   align-content: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -38,7 +49,7 @@ export const AboutContent = styled.div`
   > aside { --metrics-muted: #475569; --metrics-divider: rgb(20 35 52 / 12%); width: 100%; max-width: 560px; justify-self: end; color: #142334; background: rgb(20 35 52 / 7%); box-shadow: 0 12px 32px -12px rgb(20 35 52 / 18%); }
   > aside::after { border-color: rgb(20 35 52 / 18%); }
   @media (min-width: 900px) { padding: 3rem 10vw; }
-  @media (max-width: 750px) { grid-template-columns: minmax(0, 1fr); > aside { justify-self: center; } }
+  @media (max-width: 750px) { min-height: 0; grid-template-columns: minmax(0, 1fr); > aside { justify-self: center; } }
 `;
 export const AboutCopy = styled.div`
   small { display: inline-block; color: #075985; font-size: .875rem; }
