@@ -10,6 +10,7 @@ import {
   Chip,
   TechnologiesButton
 } from "./style";
+import { portfolioData } from "../../data/portfolio";
 
 export function MetricsCard({ profile, metrics = [], stack = [], avatarSrc, technologiesOpen = false, onTechnologiesToggle, technologiesTriggerRef }) {
   const preventImageAction = (event) => event.preventDefault();
@@ -25,12 +26,12 @@ export function MetricsCard({ profile, metrics = [], stack = [], avatarSrc, tech
           {avatarSrc ? (
             <img src={avatarSrc} alt={profile?.name || "Avatar"} draggable={false} />
           ) : (
-            <span style={{ fontSize: "1.2rem", fontWeight: "700" }}>GM</span>
+            <span style={{ fontSize: "1.2rem", fontWeight: "700" }}>{portfolioData.site.monogram}</span>
           )}
         </AvatarBox>
         <ProfileInfo>
-          <h2 id="profile-title">{profile?.name || "Gabriel Marques"}</h2>
-          <span>{profile?.role || "Desenvolvedor fullstack"}</span>
+          <h2 id="profile-title">{profile?.name || portfolioData.profile.name}</h2>
+          <span>{profile?.role || portfolioData.profile.role}</span>
         </ProfileInfo>
       </ProfileHeader>
 

@@ -1,4 +1,35 @@
 export const portfolioData = {
+  site: {
+    title: "Gabriel Marques | Desenvolvimento fullstack e UI/UX",
+    description: "Portfólio de Gabriel Marques, desenvolvedor fullstack e UI/UX em São Paulo. Conheça o AutoStore e seu estudo de caso.",
+    monogram: "GM",
+    brandSubtitle: "Fullstack e interfaces",
+    professionalLabel: "Desenvolvimento fullstack e interfaces",
+    headerLabel: "PORTFÓLIO",
+    headerCta: { label: "LinkedIn", href: "https://www.linkedin.com/in/gabriel-marques23" },
+    skipLink: { label: "Pular para os projetos", href: "#projects" },
+  },
+
+  about: {
+    label: "Sobre & habilidades",
+    title: "Engenharia e interfaces com identidade.",
+    description: "Neste portfólio, apresento o AutoStore e as interfaces do catálogo, da busca e do atendimento.",
+    link: { label: "Conheça os projetos", href: "#projects" },
+  },
+
+  contact: {
+    label: "Contato",
+    title: "Vamos construir algo juntos?",
+    email: "gaab23.outlook@gmail.com",
+    introduction: "Escreva para",
+    invitation: "e me conte sobre a oportunidade ou o projeto.",
+    actionLabel: "Enviar e-mail",
+  },
+
+  footer: {
+    link: { label: "GitHub", href: "https://github.com/gabrielmarques23" },
+  },
+
   profile: {
     name: "Gabriel Marques",
     role: "Desenvolvedor fullstack & UI/UX",
@@ -8,7 +39,6 @@ export const portfolioData = {
   },
 
   hero: {
-    badge: "Disponível para novas oportunidades",
     titlePrefix: "CÓDIGO COM",
     titleSerif: "intenção.",
     titleSuffix: "EXPERIÊNCIAS COM IDENTIDADE",

@@ -10,8 +10,9 @@ import {
   PortraitMotion
 } from "./style";
 import { PortraitReveal } from "../PortraitReveal";
+import { portfolioData } from "../../data/portfolio";
 
-export function Hero({ heroData, profileData }) {
+export function Hero({ heroData = portfolioData.hero, profileData = portfolioData.profile }) {
   const heroRef = useRef(null);
   const portraitMotionRef = useRef(null);
 
@@ -67,13 +68,13 @@ export function Hero({ heroData, profileData }) {
     };
   }, []);
 
-  const badgeText = heroData?.badge || profileData?.statusText || "Disponível para novas oportunidades";
-  const prefix = heroData?.titlePrefix || "CÓDIGO COM";
-  const serif = heroData?.titleSerif || "intenção.";
-  const suffix = heroData?.titleSuffix || "EXPERIÊNCIAS COM IDENTIDADE";
+  const badgeText = heroData?.badge || profileData?.statusText || portfolioData.profile.statusText;
+  const prefix = heroData?.titlePrefix || portfolioData.hero.titlePrefix;
+  const serif = heroData?.titleSerif || portfolioData.hero.titleSerif;
+  const suffix = heroData?.titleSuffix || portfolioData.hero.titleSuffix;
   const description =
     heroData?.description ||
-    "Desenvolvo aplicações web, do backend à interface.";
+    portfolioData.hero.description;
 
   return (
     <HeroSection ref={heroRef}>
@@ -92,7 +93,7 @@ export function Hero({ heroData, profileData }) {
 
       <Subtitle>{description}</Subtitle>
       <PortraitMotion ref={portraitMotionRef}>
-        <PortraitReveal name={profileData?.name || "Gabriel Marques"} />
+        <PortraitReveal name={profileData?.name || portfolioData.profile.name} />
       </PortraitMotion>
     </HeroSection>
   );
