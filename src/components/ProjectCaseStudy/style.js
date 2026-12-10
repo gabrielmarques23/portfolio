@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { ActionButton, actionSizing } from "../../styles/actions";
 import { glassEffect } from "../../styles/glass";
 
 export const CaseSection = styled.section`
@@ -36,7 +37,7 @@ export const CaseInformation = styled.section`
   overflow-wrap: anywhere;
   .information-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
   .information-heading h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.75rem); }
-  button { min-height: 44px; padding: .65rem 1rem; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  button { ${actionSizing} border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
   button { transition: border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1); }
   @media (prefers-reduced-motion: reduce) { button { transition: none; } }
   button:hover { border-color: var(--case-accent); }
@@ -121,6 +122,9 @@ export const CaseFooter = styled.footer`
   margin-top: 2rem;
   h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
   p { color: var(--case-muted); margin: 0; font-size: .95rem; }
-  a { display: inline-flex; align-items: center; min-height: 44px; padding: .75rem 1.25rem; border-radius: 999px; background: ${({ theme }) => theme.COLORS.ACCENT}; color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT}; text-decoration: none; }
+  .footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  a { ${actionSizing} border-radius: 999px; background: ${({ theme }) => theme.COLORS.ACCENT}; color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT}; text-decoration: none; }
   a:hover { background: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
 `;
+
+export const CaseCloseButton = styled(ActionButton)`flex-shrink: 0;`;

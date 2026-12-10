@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { actionSizing } from "../../styles/actions";
 
 export const HeaderWrapper = styled.header`
   position: relative;
@@ -78,16 +79,10 @@ export const Brand = styled.a`
 `;
 
 export const CtaButton = styled.a`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: .7rem 1.2rem;
+  ${actionSizing}
   border-radius: 999px;
   border: 1px solid rgba(${({ theme }) => theme.COLORS.ACCENT_RGB}, .3);
   color: ${({ theme }) => theme.COLORS.WHITE};
-  font-size: .875rem;
-  font-weight: 500;
   text-decoration: none;
   background: rgba(${({ theme }) => theme.COLORS.ACCENT_RGB}, .12);
   transition: background .2s ease;

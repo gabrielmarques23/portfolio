@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { actionSizing } from "../../styles/actions";
 export const DetailDisclosure = styled.div`
   display: grid;
   grid-template-rows: ${({ $open }) => $open ? "1fr" : "0fr"};
@@ -26,7 +27,7 @@ export const DetailHeading = styled.div`
   gap: 1.5rem;
   small { color: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
   h3 { margin: .5rem 0 0; font-size: clamp(1.5rem, 3vw, 2rem); }
-  button { flex-shrink: 0; min-height: 44px; padding: .65rem 1rem; border-radius: 999px; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; background: #142334; color: inherit; cursor: pointer; }
+  button { ${actionSizing} flex-shrink: 0; border-radius: 999px; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; background: #142334; color: inherit; cursor: pointer; }
   @media (max-width: 600px) { align-items: flex-start; flex-direction: column; }
 `;
 export const DetailVisual = styled.figure`

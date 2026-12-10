@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { actionSizing } from "../../styles/actions";
 
 export const PageContainer = styled.div`
   position: relative;
@@ -87,7 +88,7 @@ export const ContactContent = styled.div`
   h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); font-weight: 500; line-height: 1.25; }
   p { color: #475569; font-size: 1.125rem; }
   @media (max-width: 600px) { p { font-size: 1.0625rem; } }
-  > a { display: inline-flex; align-items: center; min-height: 44px; padding: .75rem 1.25rem; border-radius: 999px; background: ${({ theme }) => theme.COLORS.ACCENT}; color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT}; text-decoration: none; font-weight: 500; }
+  > a { ${actionSizing} border-radius: 999px; background: ${({ theme }) => theme.COLORS.ACCENT}; color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT}; text-decoration: none; font-weight: 500; }
   > a:focus-visible { outline-color: #075985; }
 `;
 export const Footer = styled.footer.attrs({ "data-dock-tone": "light" })`

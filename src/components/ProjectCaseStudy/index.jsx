@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectInformation } from "../ProjectDetails";
-import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter } from "./style";
+import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter, CaseCloseButton } from "./style";
 
 function ChapterCapture({ chapter, decorative = false }) {
   return (
@@ -22,25 +22,34 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
   const informationHeadingId = `${informationId}-heading`;
   const footerLink = project.links?.find((link) => /^https?:\/\//.test(link.href));
   const sectionRef = useRef(null);
+  const interruptedMotion = useRef(null);
   const [rendered, setRendered] = useState(open);
 
   useEffect(() => {
     if (open) setRendered(true);
   }, [open]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!rendered) return;
     const section = sectionRef.current;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animation;
     let cancelled = false;
+    const from = interruptedMotion.current || {
+      opacity: open ? "0" : "1", transform: open ? "translateY(-18px)" : "none",
+    };
+    interruptedMotion.current = null;
+    if (!reducedMotion.matches) {
+      section.style.opacity = from.opacity;
+      section.style.transform = from.transform;
+    }
     const frame = requestAnimationFrame(() => {
       if (open) {
         section.focus({ preventScroll: true });
         section.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
         if (!reducedMotion.matches) {
           animation = section.animate([
-            { opacity: 0, transform: "translateY(12px)" },
+            from,
             { opacity: 1, transform: "none" },
           ], { duration: 440, easing: "cubic-bezier(.22, 1, .36, 1)" });
         }
@@ -53,19 +62,27 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
         if (reducedMotion.matches) finishClose();
         else {
           animation = section.animate([
-            { opacity: 1, transform: "none" },
-            { opacity: 0, transform: "translateY(6px)" },
+            from,
+            { opacity: 0, transform: "translateY(-6px)" },
           ], { duration: 180, easing: "cubic-bezier(.4, 0, 1, 1)" });
           animation.finished.then(finishClose).catch(() => {});
         }
       }
+      section.style.removeProperty("opacity");
+      section.style.removeProperty("transform");
     });
     const finishMotion = () => { if (reducedMotion.matches) animation?.finish(); };
     reducedMotion.addEventListener("change", finishMotion);
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
+      if (animation?.playState === "running" || section.style.opacity) {
+        const current = getComputedStyle(section);
+        interruptedMotion.current = { opacity: current.opacity, transform: current.transform };
+      }
       animation?.cancel();
+      section.style.removeProperty("opacity");
+      section.style.removeProperty("transform");
       reducedMotion.removeEventListener("change", finishMotion);
     };
   }, [open, rendered, onCloseComplete, caseStudy.id]);
@@ -172,7 +189,10 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
 
       <CaseFooter>
         <div><h3>{caseStudy.footer?.title}</h3><p>{project.technologies?.join(", ")}.</p></div>
+        <div className="footer-actions">
         {footerLink && <a href={footerLink.href} target="_blank" rel="noopener noreferrer">{caseStudy.footer?.linkLabel || footerLink.label} ↗<span className="sr-only"> (abre em nova aba)</span></a>}
+        <CaseCloseButton type="button" onClick={() => onClose?.(project)}>Fechar detalhes ↑</CaseCloseButton>
+        </div>
       </CaseFooter>
     </CaseSection>
   );

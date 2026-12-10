@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { ActionButton } from "../../styles/actions";
 import { projectArtSurface } from "../ProjectCard/style";
 
 export const Section = styled.section`
@@ -62,29 +63,8 @@ export const Summary = styled.div`
   .scene-note { display: block; margin-top: 1rem; font-size: .75rem; line-height: 1.5; color: ${({ theme }) => theme.COLORS.TEXT_COLOR_02}; }
   @media (max-width: 900px) { width: 100%; max-width: 660px; text-align: center; h3 { font-size: clamp(2.4rem, 7vw, 4rem); } p { font-size: 1.0625rem; } ul { justify-content: center; } }
 `;
-export const ExpandButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .65rem;
-  max-width: 100%;
-  min-height: 44px;
-  margin-top: 1.5rem;
-  padding: .8rem 1.2rem;
-  border: 0;
-  border-radius: 999px;
-  background: ${({ theme }) => theme.COLORS.ACCENT};
-  color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT};
-  font-weight: 500;
-  line-height: 1.25;
-  white-space: nowrap;
-  > span { flex-shrink: 0; }
-  cursor: pointer;
-  transition: background-color 160ms cubic-bezier(.22, 1, .36, 1);
-  &:hover { background: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
-  @media (max-width: 600px) { padding-inline: 1rem; font-size: .9375rem; }
-  @media (prefers-reduced-motion: reduce) { transition: none; }
-`;
+export const ExpandButton = styled(ActionButton)`margin-top: 1.5rem;`;
+
 export const QueueViewport = styled.div`
   position: relative;
   grid-column: 2;
