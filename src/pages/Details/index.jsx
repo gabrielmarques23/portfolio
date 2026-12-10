@@ -163,8 +163,10 @@ export function Details() {
         <HeaderLayer ref={headerRef}><TopBar profile={portfolioData.profile} site={portfolioData.site} /></HeaderLayer>
         <MainContent>
           <HeroEnvironment data-nav-section="home">
-            <HeaderSpace aria-hidden="true" />
-            <CenterStage><Hero heroData={portfolioData.hero} profileData={portfolioData.profile} /></CenterStage>
+            <CenterStage>
+              <HeaderSpace aria-hidden="true" />
+              <Hero heroData={portfolioData.hero} profileData={portfolioData.profile} />
+            </CenterStage>
           </HeroEnvironment>
           <AboutSection id="skills" data-nav-section="skills" aria-labelledby="about-heading">
             <AboutContent ref={aboutRef}>

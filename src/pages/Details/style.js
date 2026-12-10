@@ -27,11 +27,25 @@ export const HeaderSpace = styled.div`
 export const HeroEnvironment = styled.div`
   position: relative;
   isolation: isolate;
+  min-height: 200svh;
   background:
     radial-gradient(ellipse at 50% 55%, rgba(59, 158, 255, .18), transparent 58%),
     linear-gradient(145deg, #142334, #0a1420 60%, #101e2c);
+  @media (max-width: 900px) { min-height: 160svh; }
+  @media (max-height: 600px), (prefers-reduced-motion: reduce) { min-height: 0; }
 `;
-export const CenterStage = styled.div`position: relative; width: 100%;`;
+export const CenterStage = styled.div`
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  @media (max-height: 600px), (prefers-reduced-motion: reduce) {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+`;
 export const AboutSection = styled.section.attrs({ "data-dock-tone": "light" })`
   background: #FBFCF6;
   color: #142334;
