@@ -100,41 +100,50 @@ export function Details() {
     const section = aboutRef.current;
     if (!section) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const items = [...section.querySelectorAll("[data-about-reveal], aside")].map((element) => ({
-      element, y: 0, opacity: element.style.opacity, transform: element.style.transform,
+    const items = [
+      { element: section.querySelector("[data-about-copy]"), direction: -1 },
+      { element: section.querySelector(":scope > aside"), direction: 1 },
+    ].filter((item) => item.element).map((item) => ({
+      ...item, opacity: item.element.style.opacity, transform: item.element.style.transform,
     }));
     let frame = 0;
     const restore = () => {
       items.forEach((item) => {
         item.element.style.opacity = item.opacity;
         item.element.style.transform = item.transform;
-        item.y = 0;
       });
     };
     const paint = () => {
       frame = 0;
       const height = window.innerHeight;
-      // Measure before writing, excluding our previous translation from each rect.
-      const positions = items.map((item) => item.element.getBoundingClientRect().top - item.y);
+      // Horizontal movement leaves vertical progress measurements unchanged.
+      const positions = items.map((item) => item.element.getBoundingClientRect().top);
+      const distance = window.innerWidth <= 900 ? Math.min(16, window.innerWidth * .02) : 48;
       items.forEach((item, index) => {
         const focused = item.element.contains(document.activeElement);
         const progress = focused ? 1 : Math.max(0, Math.min(1,
           (height * .9 - positions[index]) / (height * .25)));
         const eased = progress * progress * (3 - 2 * progress);
-        item.y = (1 - eased) * 24;
+        const x = (1 - eased) * distance * item.direction;
         item.element.style.opacity = String(eased);
-        item.element.style.transform = `translate3d(0, ${item.y}px, 0)`;
+        item.element.style.transform = x ? `translate3d(${x}px, 0, 0)` : "none";
       });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(paint);
     };
+    const revealFocused = () => {
+      cancelAnimationFrame(frame);
+      paint();
+    };
+    const observer = new ResizeObserver(schedule);
     const stop = () => {
       cancelAnimationFrame(frame);
       frame = 0;
+      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      section.removeEventListener("focusin", schedule);
+      section.removeEventListener("focusin", revealFocused);
       section.removeEventListener("focusout", schedule);
       restore();
     };
@@ -143,8 +152,10 @@ export function Details() {
       if (reducedMotion.matches) return;
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
-      section.addEventListener("focusin", schedule);
+      section.addEventListener("focusin", revealFocused);
       section.addEventListener("focusout", schedule);
+      observer.observe(section);
+      items.forEach((item) => observer.observe(item.element));
       schedule();
     };
     preferencesChanged();
@@ -170,12 +181,12 @@ export function Details() {
           </HeroEnvironment>
           <AboutSection id="skills" data-nav-section="skills" aria-labelledby="about-heading">
             <AboutContent ref={aboutRef}>
-              <AboutCopy>
-                <small data-about-reveal>{portfolioData.about.label}</small>
-                <h2 id="about-heading" data-about-reveal>{portfolioData.about.title}</h2>
-                <p data-about-reveal>{portfolioData.profile.role}, em {portfolioData.profile.location}.</p>
-                <p data-about-reveal>{portfolioData.about.description}</p>
-                <a href={portfolioData.about.link.href} data-about-reveal>{portfolioData.about.link.label} ↓</a>
+              <AboutCopy data-about-copy>
+                <small>{portfolioData.about.label}</small>
+                <h2 id="about-heading">{portfolioData.about.title}</h2>
+                <p>{portfolioData.profile.role}, em {portfolioData.profile.location}.</p>
+                <p>{portfolioData.about.description}</p>
+                <a href={portfolioData.about.link.href}>{portfolioData.about.link.label} ↓</a>
               </AboutCopy>
               <MetricsCard profile={portfolioData.profile} metrics={portfolioData.metrics} stack={portfolioData.stack} avatarSrc={fotoPerfil}
                 technologiesOpen={technologiesOpen} onTechnologiesToggle={(event) => {
