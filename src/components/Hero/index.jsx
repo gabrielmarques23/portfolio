@@ -94,6 +94,7 @@ export function Hero({ heroData = portfolioData.hero, profileData = portfolioDat
     let frame = 0;
     let start = 0;
     let distance = 1;
+    let screenWidth = 0;
     let heroWidth = 1;
     let needsMeasurement = true;
     let previousProgress = -1;
@@ -120,6 +121,7 @@ export function Hero({ heroData = portfolioData.hero, profileData = portfolioDat
         const bounds = range.getBoundingClientRect();
         start = bounds.top + window.scrollY;
         heroWidth = hero.clientWidth;
+        screenWidth = screens[0]?.offsetWidth ?? 0;
         distance = Math.max(1, bounds.height - range.firstElementChild.offsetHeight);
         needsMeasurement = false;
       }
@@ -137,7 +139,9 @@ export function Hero({ heroData = portfolioData.hero, profileData = portfolioDat
       screens.forEach((screen, index) => {
         const position = (index - (screens.length - 1) / 2) * .58 + (.5 - eased) * (compact ? .42 : .72);
         const depth = Math.min(1.6, Math.abs(position));
-        const x = Math.sin(position * .65) * heroWidth * (compact ? 1.25 : .73);
+        const x = compact
+          ? position * (screenWidth + 32) / .58
+          : Math.sin(position * .65) * heroWidth * .73;
         const y = -position * position * (compact ? 5 : 13);
         const scale = (compact ? .82 : .72) + depth * (compact ? .12 : .23);
         const rotation = -position * (compact ? 13 : 24);
@@ -212,17 +216,9 @@ export function Hero({ heroData = portfolioData.hero, profileData = portfolioDat
       </SubtitleMotion>
       <ShowcaseBand data-showcase-entrance aria-label="Estudos de interface. Mockups temporários">
         <ShowcaseTrack ref={showcaseRef}>
-          {heroShowcase.map((screen) => <ShowcaseScreen key={screen.id} $tone={screen.tone} $layout={screen.layout}>
-            <div className="screen-chrome" aria-hidden="true"><i /><i /><i /><span /></div>
-            {screen.previewSrc ? <img src={screen.previewSrc} alt={`Prévia de ${screen.title}`} loading="lazy" /> :
-              <div className="screen-ui" aria-hidden="true">
-                <div className="ui-sidebar"><b /><i /><i /><i /><i /></div>
-                <div className="ui-main"><div className="ui-heading"><b /><i /></div>
-                  <div className="ui-content"><div className="ui-feature"><span /><span /><span /><span /><span /></div>
-                    <div className="ui-tile" /><div className="ui-tile" /><div className="ui-tile" /></div>
-                </div>
-              </div>}
-            <figcaption><span>{screen.title}</span><small>{screen.previewSrc ? "Prévia" : "Mockup temporário"}</small></figcaption>
+          {heroShowcase.map((screen) => <ShowcaseScreen key={screen.id} aria-label={screen.title}>
+            <div className="screen-chrome" aria-hidden="true"><i /><i /><i /></div>
+            {screen.previewSrc && <img src={screen.previewSrc} alt={screen.previewAlt || `Prévia de ${screen.title}`} loading="lazy" />}
           </ShowcaseScreen>)}
         </ShowcaseTrack>
       </ShowcaseBand>
