@@ -24,6 +24,7 @@ export const CaseHeader = styled.header`
   .case-label { color: var(--case-accent); font-size: .875rem; }
   h2 { max-width: 24ch; margin: 1rem 0; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.15; letter-spacing: -.035em; }
   em { font-family: ${({ theme }) => theme.FONTS.serif}; font-style: normal; color: var(--case-accent); }
+  &.autostore-case-header h2 em { font-family: inherit; font-style: inherit; color: ${({ theme }) => theme.COLORS.TEXT_COLOR_01}; }
   p { color: var(--case-muted); max-width: 48ch; margin: 1.5rem 0 0; }
   > img { width: min(26%, 250px); height: auto; border-radius: 12px; }
   @media (max-width: 650px) { align-items: flex-start; flex-direction: column-reverse; > img { width: 150px; } }

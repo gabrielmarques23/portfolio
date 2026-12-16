@@ -141,7 +141,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
       aria-labelledby={headingId} onKeyDown={(event) => {
         if (event.key === "Escape") { event.preventDefault(); onClose?.(project); }
       }}>
-      <CaseHeader>
+      <CaseHeader className={caseStudy.id === "autostore-case" ? "autostore-case-header" : undefined}>
         <div>
           <span className="case-label">{caseStudy.label}</span>
           <h2 id={headingId}>{caseStudy.title}{caseStudy.accentTitle && <><br /><em>{caseStudy.accentTitle}</em></>}</h2>
