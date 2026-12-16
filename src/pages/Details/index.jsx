@@ -108,6 +108,7 @@ export function Details() {
     }));
     let frame = 0;
     const restore = () => {
+      section.style.removeProperty("--about-scale");
       items.forEach((item) => {
         item.element.style.opacity = item.opacity;
         item.element.style.transform = item.transform;
@@ -116,7 +117,12 @@ export function Details() {
     const paint = () => {
       frame = 0;
       const height = window.innerHeight;
-      // Horizontal movement leaves vertical progress measurements unchanged.
+      // Measure the outer section, which stays in normal flow as its panel scales.
+      const top = section.parentElement.getBoundingClientRect().top;
+      const entry = Math.max(0, Math.min(1, (height - top) / (height * .7)));
+      const compact = window.innerWidth <= 900;
+      const scale = section.contains(document.activeElement) ? 1 : 1 - (1 - entry) ** 2 * (compact ? .06 : .1);
+      section.style.setProperty("--about-scale", String(scale));
       const positions = items.map((item) => item.element.getBoundingClientRect().top);
       const distance = window.innerWidth <= 900 ? Math.min(16, window.innerWidth * .02) : 48;
       items.forEach((item, index) => {

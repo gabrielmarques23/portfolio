@@ -52,6 +52,8 @@ export const AboutSection = styled.section.attrs({ "data-dock-tone": "light" })`
   color: #142334;
 `;
 export const AboutContent = styled.div`
+  transform-origin: top center;
+  scale: var(--about-scale, 1);
   width: 100%;
   min-width: 0;
   padding: 3rem 4vw;
