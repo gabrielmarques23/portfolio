@@ -132,6 +132,30 @@ export const portfolioData = {
       links: [{ label: "Código no GitHub", href: "https://github.com/gabrielmarques23/AutoStore" }]
     },
     {
+      id: "pronto-pra-vaga",
+      title: "Pronto pra Vaga",
+      featured: {
+        actionLabel: "Conhecer o projeto",
+        caption: "Captura da interface em desenvolvimento.",
+        evidenceLabel: "Revisão assistida de currículos",
+      },
+      category: "Atendimento municipal · Em desenvolvimento",
+      demonstration: false,
+      description: "Ferramenta em desenvolvimento para apoiar o atendimento municipal na elaboração, revisão e entrega de currículos.",
+      art: "aura",
+      image: "/images/pronto-pra-vaga/amostra.webp",
+      sceneImage: {
+        src: "/images/pronto-pra-vaga/amostra.webp",
+        fit: "cover",
+        opacity: 0.42,
+        position: "50% 50%",
+      },
+      challenge: "Apoiar atendentes municipais na organização das informações profissionais de munícipes que procuram emprego.",
+      solution: "Aplicação Next.js com React, TypeScript e Google Gemini para organizar as informações em um currículo, revisado pelo atendente junto ao munícipe antes da impressão, salvamento em PDF ou cópia como texto. Projeto em desenvolvimento.",
+      technologies: ["Next.js", "React", "TypeScript", "Google Gemini"],
+      links: [{ label: "Código no GitHub", href: "https://github.com/gabrielmarques23/pronto-pra-vaga" }],
+    },
+    {
       id: "orbit-workspace",
       title: "Orbit Workspace",
       category: "Produto digital",

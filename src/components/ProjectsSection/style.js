@@ -24,7 +24,7 @@ export const SceneLayer = styled.div`
   opacity: 0;
   transition: opacity 400ms ease 100ms;
   &[data-active="true"] { opacity: 1; }
-  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: ${({ $sceneImage }) => $sceneImage?.fit || "cover"}; object-position: ${({ $sceneImage }) => $sceneImage?.position || "center"}; }
+  img { position: absolute; inset: 0; opacity: ${({ $sceneImage }) => $sceneImage?.opacity ?? 1}; width: 100%; height: 100%; object-fit: ${({ $sceneImage }) => $sceneImage?.fit || "cover"}; object-position: ${({ $sceneImage }) => $sceneImage?.position || "center"}; }
   &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 15 24 / 98%) 0%, rgb(8 15 24 / 93%) 25%, rgb(8 15 24 / 73%) 40%, transparent 70%), linear-gradient(0deg, rgb(8 15 24 / 96%) 0%, transparent 38%); }
   [data-instant="true"] & { transition: none; }
   @media (prefers-reduced-motion: reduce) { transition: none; }
@@ -35,24 +35,32 @@ export const SectionContent = styled.div`
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, calc(var(--queue-left) - var(--scene-left) - 40px)) minmax(0, 1fr);
-  grid-template-rows: 350px minmax(66px, auto);
+  grid-template-rows: auto 350px minmax(66px, auto);
+  align-content: start;
   column-gap: 40px;
-  row-gap: 64px;
+  row-gap: 0;
   min-height: max(645px, 100svh);
-  padding: 125px 0 40px var(--scene-left);
-  @media (max-width: 900px) { display: flex; flex-direction: column; align-items: center; gap: 2rem; min-height: 100svh; padding: 6.5rem var(--scene-left) calc(96px + env(safe-area-inset-bottom)); }
+  padding: 40px 0 40px var(--scene-left);
+  @media (max-width: 900px) { display: flex; flex-direction: column; align-items: center; gap: 2rem; min-height: 100svh; padding: 2.5rem var(--scene-left) calc(96px + env(safe-area-inset-bottom)); }
 `;
 export const SectionHeading = styled.header`
-  position: absolute;
-  top: 60px;
-  left: var(--scene-left);
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  padding: 0 var(--scene-left) 2rem 0;
+  .project-picker { display: flex; flex-wrap: wrap; gap: .4rem; }
+  button { min-height: 44px; padding: .5rem .9rem; border: 1px solid rgb(255 255 255 / 36%); border-radius: 999px; background: #111b26; color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #badfff; border-color: #badfff; color: #102031; }
+  button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
   h2 { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
-  @media (max-width: 900px) { top: 2.5rem; left: 0; width: 100%; padding-inline: var(--scene-left); text-align: center; }
+  @media (max-width: 900px) { width: 100%; padding: 0; flex-direction: column; text-align: center; .project-picker { justify-content: center; } }
 `;
 export const Summary = styled.div`
   &[hidden] { display: none; }
   grid-column: 1;
-  grid-row: 1 / 3;
+  grid-row: 2 / 4;
   align-self: start;
   min-width: 0;
   small { display: block; font-size: .875rem; color: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
@@ -68,14 +76,21 @@ export const ExpandButton = styled(ActionButton)`margin-top: 1.5rem;`;
 export const QueueViewport = styled.div`
   position: relative;
   grid-column: 2;
-  grid-row: 1;
+  grid-row: 2;
   min-width: 0;
   height: 350px;
   /* Keep the carousel window horizontal while allowing the shadow to dissipate.
      The 24px left allowance stays inside the existing 40px text/card gutter. */
   overflow: visible;
   clip-path: inset(-32px 0 -64px -24px);
-  @media (max-width: 900px) { display: none; }
+  @media (max-width: 900px) {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    height: 380px;
+    overflow: visible;
+    clip-path: inset(-32px 0 -64px 0);
+  }
 `;
 export const QueueItem = styled.div`
   position: absolute;
@@ -85,10 +100,17 @@ export const QueueItem = styled.div`
   height: 350px;
   &[data-active="true"] { visibility: hidden; pointer-events: none; }
   &[data-moving="true"] { visibility: visible; }
+  @media (max-width: 900px) {
+    width: 250px;
+    height: 380px;
+    visibility: visible;
+    pointer-events: auto;
+  }
 `;
 export const Controls = styled.div`
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 3;
+  margin-top: 64px;
   align-self: start;
   display: flex;
   align-items: center;
@@ -97,7 +119,19 @@ export const Controls = styled.div`
   padding-right: 5.078125vw;
   .arrows { display: flex; gap: 24px; }
   .position { font-size: 3rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
-  @media (max-width: 900px) { width: min(100%, 500px); padding-right: 0; gap: 1.25rem; .arrows { gap: 1rem; } .position { font-size: 2.5rem; } }
+  @media (max-width: 900px) {
+    display: grid;
+    align-self: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: 1.5rem;
+    margin-top: 0;
+    width: min(100%, 500px);
+    padding-right: 0;
+    .arrows { grid-column: 1 / -1; justify-self: center; gap: 1rem; }
+    .position { font-size: 2.5rem; }
+  }
 `;
 export const ArrowButton = styled.button`
   display: inline-grid;
