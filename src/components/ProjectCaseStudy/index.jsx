@@ -1,12 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectInformation } from "../ProjectDetails";
+import { CardArt } from "../ProjectCard/style";
 import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter, CaseCloseButton } from "./style";
 
-function ChapterCapture({ chapter, decorative = false }) {
+function ChapterCapture({ chapter, mark, decorative = false }) {
   return (
     <Capture $variant={chapter.layout}>
-      <img className="capture-overview" src={chapter.image.src} alt={decorative ? "" : chapter.image.alt}
-        width={chapter.image.width} height={chapter.image.height} loading="lazy" decoding="async" />
+      {chapter.art ? <CardArt className="concept-art" $variant={chapter.art}
+        role={decorative ? undefined : "img"} aria-label={decorative ? undefined : chapter.detail}>
+        <span aria-hidden="true">{mark}</span>
+      </CardArt> : <img className="capture-overview" src={chapter.image.src} alt={decorative ? "" : chapter.image.alt}
+        width={chapter.image.width} height={chapter.image.height} loading="lazy" decoding="async" />}
       {chapter.closeup && <img className="capture-closeup" src={chapter.closeup.src}
         alt={decorative ? "" : chapter.closeup.alt} width={chapter.closeup.width} height={chapter.closeup.height}
         loading="lazy" decoding="async" />}
@@ -141,7 +145,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
       aria-labelledby={headingId} onKeyDown={(event) => {
         if (event.key === "Escape") { event.preventDefault(); onClose?.(project); }
       }}>
-      <CaseHeader className={caseStudy.id === "autostore-case" ? "autostore-case-header" : undefined}>
+      <CaseHeader>
         <div>
           <span className="case-label">{caseStudy.label}</span>
           <h2 id={headingId}>{caseStudy.title}{caseStudy.accentTitle && <><br /><em>{caseStudy.accentTitle}</em></>}</h2>
@@ -166,7 +170,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
           <div className="visual-caption"><span>{project.title}</span><span>Capturas do projeto</span></div>
           <div className="visual-window">
             {chapters.map((chapter, index) => <Scene key={chapter.id} data-case-scene data-active={index === 0}>
-              <ChapterCapture chapter={chapter} decorative />
+              <ChapterCapture chapter={chapter} mark={project.title.slice(0, 1)} decorative />
               <span className="scene-label">{chapter.detail}</span>
             </Scene>)}
           </div>
@@ -180,7 +184,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
               <p>{chapter.description}</p>
             </div>
             <figure className="step-capture">
-              <ChapterCapture chapter={chapter} />
+              <ChapterCapture chapter={chapter} mark={project.title.slice(0, 1)} />
               <figcaption>{chapter.detail}. Captura do projeto.</figcaption>
             </figure>
           </Step>)}
