@@ -1,5 +1,6 @@
 import styled from "styled-components";
-import { actionSizing } from "../../styles/actions";
+import { primaryAction } from "../../styles/actions";
+import { sectionGutter } from "../../styles/layout";
 
 export const PageContainer = styled.div`
   position: relative;
@@ -56,16 +57,16 @@ export const AboutContent = styled.div`
   scale: var(--about-scale, 1);
   width: 100%;
   min-width: 0;
-  padding: 3rem 4vw;
+  padding-block: 3rem;
+  ${sectionGutter}
   min-height: min(900px, 100svh);
   display: grid;
   align-content: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
-  > aside { --metrics-muted: #475569; --metrics-divider: rgb(20 35 52 / 12%); width: 100%; max-width: 560px; justify-self: end; color: #142334; background: rgb(20 35 52 / 7%); box-shadow: 0 12px 32px -12px rgb(20 35 52 / 18%); }
+  > aside { --action-surface: transparent; --action-ink: #334155; --action-border: rgb(20 35 52 / 18%); --action-hover: rgb(20 35 52 / 6%); --action-hover-border: rgb(20 35 52 / 40%); --metrics-muted: #475569; --metrics-divider: rgb(20 35 52 / 12%); width: 100%; max-width: 560px; justify-self: end; color: #142334; background: rgb(20 35 52 / 7%); box-shadow: 0 12px 32px -12px rgb(20 35 52 / 18%); }
   > aside::after { border-color: rgb(20 35 52 / 18%); }
-  @media (min-width: 900px) { padding: 3rem 10vw; }
   @media (max-width: 750px) { min-height: 0; grid-template-columns: minmax(0, 1fr); > aside { justify-self: center; } }
 `;
 export const AboutCopy = styled.div`
@@ -84,13 +85,14 @@ export const ContactSection = styled.section.attrs({ "data-dock-tone": "light" }
 export const ContactContent = styled.div`
   width: 100%;
   min-width: 0;
-  padding: 4rem 2rem;
+  padding-block: 4rem;
+  ${sectionGutter}
   text-align: center;
   small { color: #075985; }
   h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); font-weight: 500; line-height: 1.25; }
   p { color: #475569; font-size: 1.125rem; }
   @media (max-width: 600px) { p { font-size: 1.0625rem; } }
-  > a { ${actionSizing} border-radius: 999px; background: ${({ theme }) => theme.COLORS.ACCENT}; color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT}; text-decoration: none; font-weight: 500; }
+  > a { ${primaryAction} }
   > a:focus-visible { outline-color: #075985; }
 `;
 export const Footer = styled.footer.attrs({ "data-dock-tone": "light" })`

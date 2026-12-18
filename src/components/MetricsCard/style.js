@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { actionSizing } from "../../styles/actions";
+import { secondaryAction } from "../../styles/actions";
 import { cardSurface } from "../../styles/glass";
 
 export const MetricsContainer = styled.aside`
@@ -82,16 +82,9 @@ export const StatItem = styled.div`
 `;
 
 export const TechnologiesButton = styled.button`
-  ${actionSizing}
+  ${secondaryAction}
   align-self: flex-start;
-  border: 0;
-  background: transparent;
-  color: var(--metrics-muted, ${({ theme }) => theme.COLORS.TEXT_COLOR_02});
-  text-decoration: underline;
-  text-underline-offset: .25em;
-  cursor: pointer;
   span { flex-shrink: 0; }
-  &:hover { color: inherit; }
   &:focus-visible { outline-color: #075985; }
 `;
 

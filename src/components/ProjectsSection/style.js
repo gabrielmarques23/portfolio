@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { ActionButton } from "../../styles/actions";
+import { ActionButton, actionSizing } from "../../styles/actions";
 import { projectArtSurface } from "../ProjectCard/style";
 
 export const Section = styled.section`
@@ -51,7 +51,7 @@ export const SectionHeading = styled.header`
   gap: .75rem 2rem;
   padding: 0 var(--scene-left) 2rem 0;
   .project-picker { display: flex; flex-wrap: wrap; gap: .4rem; }
-  button { min-height: 44px; padding: .5rem .9rem; border: 1px solid rgb(255 255 255 / 36%); border-radius: 999px; background: #111b26; color: inherit; cursor: pointer; }
+  button { ${actionSizing} padding: .5rem .9rem; border: 1px solid rgb(255 255 255 / 36%); background: #111b26; color: inherit; }
   button[aria-pressed="true"] { background: #badfff; border-color: #badfff; color: #102031; }
   button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
   h2 { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
