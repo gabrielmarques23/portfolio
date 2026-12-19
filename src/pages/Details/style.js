@@ -49,12 +49,19 @@ export const CenterStage = styled.div`
   }
 `;
 export const AboutSection = styled.section.attrs({ "data-dock-tone": "light" })`
-  background: #FBFCF6;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(110deg, #0d1926, #101e2c);
   color: #142334;
 `;
-export const AboutContent = styled.div`
+export const AboutPanel = styled.div`
+  background: #FBFCF6;
   transform-origin: top center;
-  scale: var(--about-scale, 1);
+  transform: translate3d(0, var(--about-offset, 0px), 0) scale(var(--about-scale, 1));
+  border-radius: var(--about-radius, 0px);
+  @media (prefers-reduced-motion: reduce) { transform: none; border-radius: 0; }
+`;
+export const AboutContent = styled.div`
   width: 100%;
   min-width: 0;
   padding-block: 3rem;

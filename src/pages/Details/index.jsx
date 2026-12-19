@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { PageContainer, MainContent, CenterStage, HeroEnvironment, HeaderLayer, HeaderSpace, AboutSection, AboutContent, AboutCopy, ContactSection, ContactContent, Footer, FooterContent } from "./style";
+import { PageContainer, MainContent, CenterStage, HeroEnvironment, HeaderLayer, HeaderSpace, AboutSection, AboutPanel, AboutContent, AboutCopy, ContactSection, ContactContent, Footer, FooterContent } from "./style";
 import { CanvasFrame } from "../../components/CanvasFrame";
 import { Dock } from "../../components/Dock";
 import { TopBar } from "../../components/TopBar";
@@ -99,6 +99,8 @@ export function Details() {
   useEffect(() => {
     const section = aboutRef.current;
     if (!section) return;
+    const panel = section.parentElement;
+    const sectionBoundary = panel.parentElement;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const items = [
       { element: section.querySelector("[data-about-copy]"), direction: -1 },
@@ -108,7 +110,7 @@ export function Details() {
     }));
     let frame = 0;
     const restore = () => {
-      section.style.removeProperty("--about-scale");
+      ["--about-scale", "--about-offset", "--about-radius"].forEach((property) => panel.style.removeProperty(property));
       items.forEach((item) => {
         item.element.style.opacity = item.opacity;
         item.element.style.transform = item.transform;
@@ -117,12 +119,13 @@ export function Details() {
     const paint = () => {
       frame = 0;
       const height = window.innerHeight;
-      // Measure the outer section, which stays in normal flow as its panel scales.
-      const top = section.parentElement.getBoundingClientRect().top;
-      const entry = Math.max(0, Math.min(1, (height - top) / (height * .7)));
-      const compact = window.innerWidth <= 900;
-      const scale = section.contains(document.activeElement) ? 1 : 1 - (1 - entry) ** 2 * (compact ? .06 : .1);
-      section.style.setProperty("--about-scale", String(scale));
+      // The boundary stays in document flow while the entire panel grows over the hero.
+      const top = sectionBoundary.getBoundingClientRect().top;
+      const raw = Math.max(0, Math.min(1, (height * 1.3 - top) / (height * 1.18)));
+      const entry = panel.contains(document.activeElement) ? 1 : raw * raw * (3 - 2 * raw);
+      panel.style.setProperty("--about-scale", String(.64 + .36 * entry));
+      panel.style.setProperty("--about-offset", `${-height * .3 * (1 - entry)}px`);
+      panel.style.setProperty("--about-radius", `${24 * (1 - entry)}px`);
       const positions = items.map((item) => item.element.getBoundingClientRect().top);
       const distance = window.innerWidth <= 900 ? Math.min(16, window.innerWidth * .02) : 48;
       items.forEach((item, index) => {
@@ -186,6 +189,7 @@ export function Details() {
             </CenterStage>
           </HeroEnvironment>
           <AboutSection id="skills" data-nav-section="skills" aria-labelledby="about-heading">
+            <AboutPanel>
             <AboutContent ref={aboutRef}>
               <AboutCopy data-about-copy>
                 <small>{portfolioData.about.label}</small>
@@ -202,6 +206,7 @@ export function Details() {
                 technologiesTriggerRef={technologiesTriggerRef} />
               <Technologies stack={portfolioData.stack} open={technologiesOpen} animateEntry={animateTechnologies} onClose={closeTechnologies} />
             </AboutContent>
+            </AboutPanel>
           </AboutSection>
           <ProjectsSection projects={portfolioData.projects} openCaseId={openCaseId}
             selectedProjectId={selectedProjectId} onProjectSelect={setSelectedProjectId}
