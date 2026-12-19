@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { secondaryAction } from "../../styles/actions";
+import { contentFrame } from "../../styles/layout";
 
 export const HeaderWrapper = styled.header`
   position: relative;
@@ -8,7 +9,7 @@ export const HeaderWrapper = styled.header`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  width: 100%;
+  ${contentFrame}
   min-height: 100px;
   padding: 1.25rem 2rem;
 

@@ -1,10 +1,11 @@
 import styled from "styled-components";
 import { ActionButton, actionSizing } from "../../styles/actions";
 import { projectArtSurface } from "../ProjectCard/style";
+import { contentFrame, contentMaxWidth } from "../../styles/layout";
 
 export const Section = styled.section`
-  --scene-left: max(104px, 5.078125vw);
-  --queue-left: 44.140625vw;
+  --scene-left: max(104px, calc(min(100vw, ${contentMaxWidth}) * .05078125));
+  --queue-left: calc(min(100vw, ${contentMaxWidth}) * .44140625);
   position: relative;
   isolation: isolate;
   min-width: 0;
@@ -33,6 +34,7 @@ export const SceneLayer = styled.div`
 `;
 export const SectionContent = styled.div`
   position: relative;
+  ${contentFrame}
   display: grid;
   grid-template-columns: minmax(0, calc(var(--queue-left) - var(--scene-left) - 40px)) minmax(0, 1fr);
   grid-template-rows: auto 350px minmax(66px, auto);
@@ -116,7 +118,7 @@ export const Controls = styled.div`
   align-items: center;
   gap: 24px;
   min-width: 0;
-  padding-right: 5.078125vw;
+  padding-right: calc(min(100vw, ${contentMaxWidth}) * .05078125);
   .arrows { display: flex; gap: 24px; }
   .position { font-size: 3rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
   @media (max-width: 900px) {

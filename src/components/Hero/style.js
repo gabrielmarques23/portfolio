@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { contentFrame } from "../../styles/layout";
 
 export const HeroSection = styled.section`
   position: relative;
@@ -9,7 +10,7 @@ export const HeroSection = styled.section`
   min-height: 0;
   height: calc(100svh - var(--topbar-height, 100px));
   padding: clamp(1rem, 2.5svh, 2rem) 5rem 0;
-  width: 100%;
+  ${contentFrame}
   overflow: clip;
   isolation: isolate;
   > :not([data-hero-backdrop]) { position: relative; z-index: 1; }
