@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectInformation } from "../ProjectDetails";
 import { CardArt } from "../ProjectCard/style";
+import { AutoStoreJourney } from "./AutoStoreJourney";
 import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter, CaseCloseButton } from "./style";
 
 function ChapterCapture({ chapter, mark, decorative = false }) {
@@ -92,7 +93,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
   }, [open, rendered, onCloseComplete, caseStudy.id]);
 
   useEffect(() => {
-    if (!rendered) return;
+    if (!rendered || project.id === "autostore") return;
     const section = sectionRef.current;
     const media = window.matchMedia("(min-width: 1001px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)");
     const steps = [...section.querySelectorAll("[data-case-step]")];
@@ -137,7 +138,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
     configure();
     media.addEventListener("change", configure);
     return () => { stop(); media.removeEventListener("change", configure); };
-  }, [rendered, chapters]);
+  }, [rendered, chapters, project.id]);
 
   return (
     <CaseSection ref={sectionRef} id={caseStudy.id} hidden={!rendered}
@@ -165,7 +166,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
         <ProjectInformation project={project} />
       </CaseInformation>}
 
-      <Journey>
+      {project.id === "autostore" ? <AutoStoreJourney chapters={chapters} title={project.title} /> : <Journey>
         <VisualStage aria-hidden="true">
           <div className="visual-caption"><span>{project.title}</span><span>Capturas do projeto</span></div>
           <div className="visual-window">
@@ -189,7 +190,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
             </figure>
           </Step>)}
         </Steps>
-      </Journey>
+      </Journey>}
 
       <CaseFooter>
         <div><h3>{caseStudy.footer?.title}</h3><p>{project.technologies?.join(", ")}.</p></div>
