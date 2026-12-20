@@ -24,7 +24,6 @@ export const HeroSection = styled.section`
     min-height: calc(100svh - var(--topbar-height, 100px));
     padding-block: 3rem;
   }
-  @media (min-width: 901px) and (prefers-reduced-motion: reduce) { padding-bottom: 24rem; }
   @media (max-width: 360px) and (prefers-reduced-motion: reduce) { padding-top: 1rem; padding-bottom: 6rem; }
 
 `;
@@ -74,8 +73,6 @@ export const TitleEntrance = styled.div`
 export const PortraitEntrance = styled.div`
   width: 100%;
   height: 100%;
-  > div { width: 100%; height: 100%; position: relative; bottom: 10rem; }
-  @media (min-width: 901px) and (min-height: 780px) { > div { bottom: 17rem; } }
 `;
 
 export const HybridTitle = styled.h1`
@@ -143,23 +140,17 @@ export const Subtitle = styled.p`
 `;
 
 export const PortraitMotion = styled.div`
-  && { position: absolute; }
-  /* The inner portrait uses bottom: 10rem in this staging box, not the viewport.
-     Compensate its reference here so the centered face clears the headline. */
-  bottom: calc(-4rem - min(108px, 10.4svh) - 10rem);
-  width: min(590px, 56.6svh);
-  height: min(708px, 68.4svh);
+  position: relative;
+  align-self: center;
+  flex: 0 0 30rem;
+  width: 40rem;
+  height: 30rem;
+  margin-top: clamp(1rem, 3svh, 2rem);
   transform-origin: center bottom;
   > div { width: 100%; height: 100%; }
-  @media (min-height: 601px) and (max-height: 740px) { bottom: calc(-5rem - 8.6svh - 10rem); height: 56.6svh; width: 47.2svh; }
+  @media (min-width: 901px) and (min-height: 601px) and (max-height: 740px) { margin-top: 3.5rem; }
   @media (max-width: 900px) { display: none; }
   @media (max-height: 600px) { display: none; }
-  @media (prefers-reduced-motion: reduce) { bottom: -18.75rem; height: 30.75rem; width: 26rem; }
-  @media (min-width: 901px) and (min-height: 780px) {
-    /* Offset only five of the extra seven rem: the visible portrait rises 32px. */
-    bottom: calc(-4rem - min(108px, 10.4svh) - 15rem);
-    @media (prefers-reduced-motion: reduce) { bottom: -23.75rem; }
-  }
 `;
 
 

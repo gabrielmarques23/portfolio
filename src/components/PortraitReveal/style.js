@@ -2,9 +2,10 @@ import styled from "styled-components";
 
 export const Portrait = styled.div`
   position: relative;
+  bottom: 7rem;
   flex-shrink: 0;
-  width: min(100%, 500px);
-  height: 600px;
+  width: 40rem;
+  height: 30rem;
   isolation: isolate;
   overflow: hidden;
   user-select: none;
