@@ -11,7 +11,7 @@ export const HeaderWrapper = styled.header`
   gap: 1rem;
   ${contentFrame}
   min-height: 100px;
-  padding: 1.25rem 2rem;
+  padding: 0rem 2rem;
 
   @media (max-width: 900px) {
     min-height: 90px;
