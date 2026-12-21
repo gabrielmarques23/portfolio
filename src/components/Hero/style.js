@@ -142,9 +142,9 @@ export const Subtitle = styled.p`
 export const PortraitMotion = styled.div`
   position: relative;
   align-self: center;
-  flex: 0 0 30rem;
-  width: 40rem;
-  height: 30rem;
+  flex: 0 0 36rem;
+  width: 48rem;
+  height: 36rem;
   margin-top: clamp(1rem, 3svh, 2rem);
   transform-origin: center bottom;
   > div { width: 100%; height: 100%; }
