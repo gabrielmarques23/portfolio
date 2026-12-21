@@ -216,6 +216,7 @@ export const ShowcaseTrack = styled.div`
 `;
 
 export const ShowcaseScreen = styled.figure`
+  position: relative;
   flex: 0 0 auto;
   width: clamp(260px, 26vw, 355px);
   height: clamp(160px, 22svh, 215px);
@@ -226,11 +227,11 @@ export const ShowcaseScreen = styled.figure`
   background: #181818;
   box-shadow: 0 12px 25px rgb(0 0 0 / 20%);
   text-align: left;
-  .screen-chrome { height: 16px; display: flex; align-items: center; gap: 3px; padding: 0 7px; background: #292929; }
+  .screen-chrome { position: absolute; inset: 0 0 auto; z-index: 1; height: 16px; display: flex; align-items: center; gap: 3px; padding: 0 7px; background: #292929; }
   .screen-chrome i { width: 5px; height: 5px; border-radius: 50%; background: #ff5f57; }
   .screen-chrome i:nth-child(2) { background: #febc2e; }
   .screen-chrome i:nth-child(3) { background: #28c840; }
-  > img { display: block; width: 100%; height: calc(100% - 16px); object-fit: contain; }
+  > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 900px) { width: clamp(280px, 76vw, 420px); height: calc(100% - 16px); }
   @media (max-width: 360px) { width: 280px; }
 `;
