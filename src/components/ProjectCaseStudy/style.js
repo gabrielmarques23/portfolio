@@ -1,17 +1,19 @@
 import styled from "styled-components";
+import { primaryAction, secondaryAction } from "../../styles/actions";
 import { glassEffect } from "../../styles/glass";
+import { sectionGutter } from "../../styles/layout";
 
 export const CaseSection = styled.section`
   &[hidden] { display: none; }
   --case-ink: ${({ theme }) => theme.COLORS.TEXT_COLOR_01};
   --case-muted: ${({ theme }) => theme.COLORS.TEXT_COLOR_02};
   --case-accent: ${({ theme }) => theme.COLORS.ACCENT_HOVER};
-  padding: clamp(3rem, 7vw, 7rem) 10vw 4rem;
+  ${sectionGutter}
+  padding-block: clamp(3rem, 7vw, 7rem) 4rem;
   color: var(--case-ink);
   background: ${({ theme }) => theme.COLORS.BACKGROUND_900};
   border-top: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT};
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (max-width: 900px) { padding-inline: clamp(1rem, 5vw, 3rem); }
 `;
 
 export const CaseHeader = styled.header`
@@ -22,8 +24,8 @@ export const CaseHeader = styled.header`
   margin-bottom: clamp(2rem, 5vw, 5rem);
   .case-label { color: var(--case-accent); font-size: .875rem; }
   h2 { max-width: 24ch; margin: 1rem 0; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.15; letter-spacing: -.035em; }
-  em { font-family: ${({ theme }) => theme.FONTS.serif}; font-style: normal; color: var(--case-accent); }
-  p { color: var(--case-muted); max-width: 48ch; margin: 1.5rem 0 0; }
+  em { font: inherit; color: inherit; }
+  p { color: var(--case-muted); max-width: 48ch; margin: 1.5rem 0 0; font-size: 1rem; line-height: 1.6; }
   > img { width: min(26%, 250px); height: auto; border-radius: 12px; }
   @media (max-width: 650px) { align-items: flex-start; flex-direction: column-reverse; > img { width: 150px; } }
 `;
@@ -35,11 +37,8 @@ export const CaseInformation = styled.section`
   margin-bottom: clamp(2rem, 5vw, 4rem);
   overflow-wrap: anywhere;
   .information-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
-  .information-heading h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.75rem); }
-  button { min-height: 44px; padding: .65rem 1rem; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
-  button { transition: border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1); }
-  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
-  button:hover { border-color: var(--case-accent); }
+  .information-heading h3 { margin: 0; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.2; }
+  button { ${secondaryAction} }
 `;
 
 export const Journey = styled.div`
@@ -73,10 +72,12 @@ export const Capture = styled.div`
   border-radius: 12px;
   overflow: hidden;
   img { display: block; width: 100%; height: auto; }
+  .concept-art { width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .capture-closeup { margin: 1rem auto 0; width: min(100%, 768px); border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; border-radius: 10px; }
   ${Scene} & {
     height: 100%;
     border-radius: 0;
+    .concept-art { height: 100%; aspect-ratio: auto; }
     .capture-overview { width: 100%; height: 100%; object-fit: contain; padding: 1rem 1rem 3rem; }
     ${({ $variant }) => $variant === "focus" && `
       .capture-overview { opacity: .32; }
@@ -96,8 +97,8 @@ export const Step = styled.article`
   & + & { border-top: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; }
   .step-copy { max-width: 52ch; }
   .step-label { color: var(--case-accent); font-size: .875rem; }
-  h3 { margin: .75rem 0 1rem; font-size: clamp(1.65rem, 2.5vw, 2.5rem); line-height: 1.2; letter-spacing: -.025em; }
-  p { margin: 0; color: var(--case-muted); line-height: 1.8; }
+  h3 { margin: .75rem 0 1rem; font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.2; letter-spacing: -.025em; }
+  p { margin: 0; color: var(--case-muted); font-size: 1rem; line-height: 1.6; }
   .step-capture { margin: 1.5rem 0 0; }
   figcaption { margin-top: .75rem; color: var(--case-muted); font-size: .8rem; }
   [data-motion="true"] & {
@@ -119,8 +120,10 @@ export const CaseFooter = styled.footer`
   border-top: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT};
   padding-top: 2rem;
   margin-top: 2rem;
-  h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
-  p { color: var(--case-muted); margin: 0; font-size: .95rem; }
-  a { display: inline-flex; align-items: center; min-height: 44px; padding: .75rem 1.25rem; border-radius: 999px; background: ${({ theme }) => theme.COLORS.ACCENT}; color: ${({ theme }) => theme.COLORS.TEXT_ON_ACCENT}; text-decoration: none; }
-  a:hover { background: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
+  h3 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.2; }
+  p { color: var(--case-muted); margin: 0; font-size: 1rem; line-height: 1.6; }
+  .footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  a { ${primaryAction} }
 `;
+
+export const CaseCloseButton = styled.button`${secondaryAction} flex-shrink: 0;`;

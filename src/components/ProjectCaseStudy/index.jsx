@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectInformation } from "../ProjectDetails";
-import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter } from "./style";
+import { CardArt } from "../ProjectCard/style";
+import { AutoStoreJourney } from "./AutoStoreJourney";
+import { CaseSection, CaseHeader, CaseInformation, Journey, VisualStage, Scene, Steps, Step, Capture, CaseFooter, CaseCloseButton } from "./style";
 
-function ChapterCapture({ chapter, decorative = false }) {
+function ChapterCapture({ chapter, mark, decorative = false }) {
   return (
     <Capture $variant={chapter.layout}>
-      <img className="capture-overview" src={chapter.image.src} alt={decorative ? "" : chapter.image.alt}
-        width={chapter.image.width} height={chapter.image.height} loading="lazy" decoding="async" />
+      {chapter.art ? <CardArt className="concept-art" $variant={chapter.art}
+        role={decorative ? undefined : "img"} aria-label={decorative ? undefined : chapter.detail}>
+        <span aria-hidden="true">{mark}</span>
+      </CardArt> : <img className="capture-overview" src={chapter.image.src} alt={decorative ? "" : chapter.image.alt}
+        width={chapter.image.width} height={chapter.image.height} loading="lazy" decoding="async" />}
       {chapter.closeup && <img className="capture-closeup" src={chapter.closeup.src}
         alt={decorative ? "" : chapter.closeup.alt} width={chapter.closeup.width} height={chapter.closeup.height}
         loading="lazy" decoding="async" />}
@@ -22,25 +27,34 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
   const informationHeadingId = `${informationId}-heading`;
   const footerLink = project.links?.find((link) => /^https?:\/\//.test(link.href));
   const sectionRef = useRef(null);
+  const interruptedMotion = useRef(null);
   const [rendered, setRendered] = useState(open);
 
   useEffect(() => {
     if (open) setRendered(true);
   }, [open]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!rendered) return;
     const section = sectionRef.current;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animation;
     let cancelled = false;
+    const from = interruptedMotion.current || {
+      opacity: open ? "0" : "1", transform: open ? "translateY(-18px)" : "none",
+    };
+    interruptedMotion.current = null;
+    if (!reducedMotion.matches) {
+      section.style.opacity = from.opacity;
+      section.style.transform = from.transform;
+    }
     const frame = requestAnimationFrame(() => {
       if (open) {
         section.focus({ preventScroll: true });
         section.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
         if (!reducedMotion.matches) {
           animation = section.animate([
-            { opacity: 0, transform: "translateY(12px)" },
+            from,
             { opacity: 1, transform: "none" },
           ], { duration: 440, easing: "cubic-bezier(.22, 1, .36, 1)" });
         }
@@ -53,25 +67,33 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
         if (reducedMotion.matches) finishClose();
         else {
           animation = section.animate([
-            { opacity: 1, transform: "none" },
-            { opacity: 0, transform: "translateY(6px)" },
+            from,
+            { opacity: 0, transform: "translateY(-6px)" },
           ], { duration: 180, easing: "cubic-bezier(.4, 0, 1, 1)" });
           animation.finished.then(finishClose).catch(() => {});
         }
       }
+      section.style.removeProperty("opacity");
+      section.style.removeProperty("transform");
     });
     const finishMotion = () => { if (reducedMotion.matches) animation?.finish(); };
     reducedMotion.addEventListener("change", finishMotion);
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
+      if (animation?.playState === "running" || section.style.opacity) {
+        const current = getComputedStyle(section);
+        interruptedMotion.current = { opacity: current.opacity, transform: current.transform };
+      }
       animation?.cancel();
+      section.style.removeProperty("opacity");
+      section.style.removeProperty("transform");
       reducedMotion.removeEventListener("change", finishMotion);
     };
   }, [open, rendered, onCloseComplete, caseStudy.id]);
 
   useEffect(() => {
-    if (!rendered) return;
+    if (!rendered || project.id === "autostore") return;
     const section = sectionRef.current;
     const media = window.matchMedia("(min-width: 1001px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)");
     const steps = [...section.querySelectorAll("[data-case-step]")];
@@ -116,7 +138,7 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
     configure();
     media.addEventListener("change", configure);
     return () => { stop(); media.removeEventListener("change", configure); };
-  }, [rendered, chapters]);
+  }, [rendered, chapters, project.id]);
 
   return (
     <CaseSection ref={sectionRef} id={caseStudy.id} hidden={!rendered}
@@ -144,12 +166,12 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
         <ProjectInformation project={project} />
       </CaseInformation>}
 
-      <Journey>
+      {project.id === "autostore" ? <AutoStoreJourney chapters={chapters} title={project.title} /> : <Journey>
         <VisualStage aria-hidden="true">
           <div className="visual-caption"><span>{project.title}</span><span>Capturas do projeto</span></div>
           <div className="visual-window">
             {chapters.map((chapter, index) => <Scene key={chapter.id} data-case-scene data-active={index === 0}>
-              <ChapterCapture chapter={chapter} decorative />
+              <ChapterCapture chapter={chapter} mark={project.title.slice(0, 1)} decorative />
               <span className="scene-label">{chapter.detail}</span>
             </Scene>)}
           </div>
@@ -163,16 +185,19 @@ export function ProjectCaseStudy({ project, open = false, onClose, onCloseComple
               <p>{chapter.description}</p>
             </div>
             <figure className="step-capture">
-              <ChapterCapture chapter={chapter} />
+              <ChapterCapture chapter={chapter} mark={project.title.slice(0, 1)} />
               <figcaption>{chapter.detail}. Captura do projeto.</figcaption>
             </figure>
           </Step>)}
         </Steps>
-      </Journey>
+      </Journey>}
 
       <CaseFooter>
         <div><h3>{caseStudy.footer?.title}</h3><p>{project.technologies?.join(", ")}.</p></div>
+        <div className="footer-actions">
         {footerLink && <a href={footerLink.href} target="_blank" rel="noopener noreferrer">{caseStudy.footer?.linkLabel || footerLink.label} ↗<span className="sr-only"> (abre em nova aba)</span></a>}
+        <CaseCloseButton type="button" onClick={() => onClose?.(project)}>Fechar detalhes ↑</CaseCloseButton>
+        </div>
       </CaseFooter>
     </CaseSection>
   );

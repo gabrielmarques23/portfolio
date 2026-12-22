@@ -3,7 +3,8 @@ import { ProjectCard } from "../ProjectCard";
 import { ProjectDetails } from "../ProjectDetails";
 import { Section, SceneLayer, SectionContent, SectionHeading, Summary, ExpandButton, QueueViewport, QueueItem, Controls, ArrowButton, PositionBar } from "./style";
 
-const CARD_STEP = 270;
+const DESKTOP_CARD_STEP = 270;
+const MOBILE_CARD_STEP = 290;
 
 function Chevron({ direction }) {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -56,6 +57,7 @@ export function ProjectsSection({ projects = [], selectedProjectId, onProjectSel
   const previousIndex = useRef(null);
   const motionRequest = useRef(null);
   const focusSelection = useRef(false);
+  const [compactLayout, setCompactLayout] = useState(() => window.matchMedia("(max-width: 900px)").matches);
   const activeIndex = Math.max(0, projects.findIndex((project) => project.id === selectedProjectId));
   const project = projects[activeIndex];
 
@@ -64,6 +66,7 @@ export function ProjectsSection({ projects = [], selectedProjectId, onProjectSel
     if (!section || !projects.length) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = window.matchMedia("(min-width: 901px)");
+    const cardStep = compactLayout ? MOBILE_CARD_STEP : DESKTOP_CARD_STEP;
     const request = motionRequest.current;
     const version = ++transitionVersion.current;
     motionRequest.current = null;
@@ -80,13 +83,13 @@ export function ProjectsSection({ projects = [], selectedProjectId, onProjectSel
       const node = cardNodes.current.get(projects[index].id);
       if (!node) continue;
       const offset = (index - activeIndex + projects.length) % projects.length;
-      const target = offset === 0 ? -CARD_STEP : (offset - 1) * CARD_STEP;
+      const target = offset === 0 ? -cardStep : (offset - 1) * cardStep;
       node.style.transform = `translate3d(${target}px, 0, 0)`;
       delete node.dataset.moving;
       if (!shouldAnimate) continue;
       let from = snapshots.get(projects[index].id) ?? target;
-      if (offset > 0 && from <= -230) from = request.direction > 0 ? (projects.length - 1) * CARD_STEP : -CARD_STEP;
-      const to = offset === 0 && request.direction < 0 ? (projects.length - 1) * CARD_STEP : target;
+      if (offset > 0 && from <= -230) from = request.direction > 0 ? (projects.length - 1) * cardStep : -cardStep;
+      const to = offset === 0 && request.direction < 0 ? (projects.length - 1) * cardStep : target;
       node.dataset.moving = "true";
       const animation = node.animate([
         { transform: `translate3d(${from}px, 0, 0)` },
@@ -104,18 +107,22 @@ export function ProjectsSection({ projects = [], selectedProjectId, onProjectSel
         .find((panel) => panel.dataset.projectPanel === selected.id)?.querySelector("button")?.focus({ preventScroll: true });
       focusSelection.current = false;
     }
-  }, [activeIndex, projects]);
+  }, [activeIndex, compactLayout, projects]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = window.matchMedia("(max-width: 900px)");
     const stopMotion = () => {
       if (!media.matches) return;
       sectionRef.current.dataset.instant = "true";
       animations.current.forEach((animation) => animation.finish());
     };
     media.addEventListener("change", stopMotion);
+    const syncLayout = () => setCompactLayout(compact.matches);
+    compact.addEventListener("change", syncLayout);
     return () => {
       media.removeEventListener("change", stopMotion);
+      compact.removeEventListener("change", syncLayout);
       animations.current.forEach((animation) => animation.cancel());
     };
   }, []);
@@ -147,7 +154,16 @@ export function ProjectsSection({ projects = [], selectedProjectId, onProjectSel
       </SceneLayer>)}
     </div>
     <SectionContent>
-      <SectionHeading><h2 id="projects-heading">Projetos em destaque</h2></SectionHeading>
+      <SectionHeading>
+        <h2 id="projects-heading">Projetos em destaque</h2>
+        {projects.length > 1 && <div className="project-picker" role="group" aria-label="Selecionar projeto">
+          {projects.map((item, index) => <button key={item.id} type="button"
+            aria-pressed={index === activeIndex}
+            onClick={(event) => select(index, event, index > activeIndex ? 1 : -1)}>
+            {item.title}
+          </button>)}
+        </div>}
+      </SectionHeading>
       {projects.map((item, index) => <ProjectPanel key={item.id} project={item} active={index === activeIndex}
         openCaseId={openCaseId} onCaseStudyChange={onCaseStudyChange} caseStudyTriggerRef={caseStudyTriggerRef} />)}
       <QueueViewport aria-label="Selecionar outro projeto" data-project-selection>

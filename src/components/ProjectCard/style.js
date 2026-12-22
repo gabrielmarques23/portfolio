@@ -1,11 +1,15 @@
 import styled, { css } from "styled-components";
 
 export const projectArtSurface = css`
-  background: ${({ $variant }) => $variant === "orbit"
-    ? "repeating-radial-gradient(ellipse at 60% 80%, #193b5c 0 14px, #101e2c 15px 30px)"
-    : $variant === "nexo"
-      ? "repeating-linear-gradient(135deg, #101e2c 0 30px, #193b5c 31px 60px)"
-      : "radial-gradient(circle at 30% 10%, #3B9EFF, #193b5c 55%, #101e2c)"};
+  background: ${({ $variant, $projectId }) => $projectId === "pronto-pra-vaga"
+    ? "#85CE0D"
+    : $projectId === "autostore"
+      ? "#000000"
+      : $variant === "orbit"
+      ? "repeating-radial-gradient(ellipse at 60% 80%, #193b5c 0 14px, #101e2c 15px 30px)"
+      : $variant === "nexo"
+        ? "repeating-linear-gradient(135deg, #101e2c 0 30px, #193b5c 31px 60px)"
+          : "radial-gradient(circle at 30% 10%, #3B9EFF, #193b5c 55%, #101e2c)"};
 `;
 export const CardContainer = styled.button`
   position: relative;
@@ -26,6 +30,7 @@ export const CardContainer = styled.button`
   > div { position: absolute; inset: 0; width: 100%; height: 100%; }
   &:focus-visible { outline: 2px solid ${({ theme }) => theme.COLORS.ACCENT}; outline-offset: 5px; }
   @media (hover: hover) and (pointer: fine) { &:hover { box-shadow: 0 18px 32px -16px rgb(0 0 0 / 60%); } }
+  @media (max-width: 900px) { width: 250px; height: 380px; }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 `;
 export const CardArt = styled.div`
@@ -37,6 +42,8 @@ export const CardArt = styled.div`
   overflow: hidden;
   span { font: italic 400 110px 'Creato Display', system-ui, sans-serif; color: #d4ebff; }
   img { width: 100%; height: 100%; object-fit: cover; object-position: 25% center; }
+  img.project-logo { width: 52%; height: 52%; object-fit: contain; object-position: center; }
+  img.project-logo--autostore { width: 74%; height: auto; max-height: 32%; }
 `;
 export const CardCopy = styled.span`
   position: absolute;

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { secondaryAction } from "../../styles/actions";
 export const DetailDisclosure = styled.div`
   display: grid;
   grid-template-rows: ${({ $open }) => $open ? "1fr" : "0fr"};
@@ -24,9 +25,9 @@ export const DetailHeading = styled.div`
   align-items: ${({ $compact }) => $compact ? "flex-start" : "center"};
   flex-direction: ${({ $compact }) => $compact ? "column" : "row"};
   gap: 1.5rem;
-  small { color: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
-  h3 { margin: .5rem 0 0; font-size: clamp(1.5rem, 3vw, 2rem); }
-  button { flex-shrink: 0; min-height: 44px; padding: .65rem 1rem; border-radius: 999px; border: 1px solid ${({ theme }) => theme.COLORS.BORDER_LIGHT}; background: #142334; color: inherit; cursor: pointer; }
+  small { font-size: .875rem; color: ${({ theme }) => theme.COLORS.ACCENT_HOVER}; }
+  h3 { margin: .5rem 0 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+  button { ${secondaryAction} flex-shrink: 0; }
   @media (max-width: 600px) { align-items: flex-start; flex-direction: column; }
 `;
 export const DetailVisual = styled.figure`
@@ -38,9 +39,9 @@ export const DetailVisual = styled.figure`
 export const Columns = styled.div`
   display: grid;
   grid-template-columns: ${({ $compact }) => $compact ? "minmax(0, 1fr)" : "repeat(3, minmax(0, 1fr))"};
-  gap: ${({ $compact }) => $compact ? "1.5rem" : "2rem"};
+  gap: clamp(1.5rem, 3vw, 2rem);
   h4 { margin: 0 0 .65rem; font-size: 1rem; }
-  p, ul { margin: 0; color: ${({ theme }) => theme.COLORS.TEXT_COLOR_02}; font-size: 1rem; }
+  p, ul { margin: 0; color: ${({ theme }) => theme.COLORS.TEXT_COLOR_02}; font-size: 1rem; line-height: 1.6; }
   ul { padding-left: 1.2rem; }
   @media (max-width: 750px) { grid-template-columns: 1fr; gap: 1.5rem; }
 `;

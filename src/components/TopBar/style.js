@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { secondaryAction } from "../../styles/actions";
+import { contentFrame } from "../../styles/layout";
 
 export const HeaderWrapper = styled.header`
   position: relative;
@@ -7,9 +9,9 @@ export const HeaderWrapper = styled.header`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  width: 100%;
+  ${contentFrame}
   min-height: 100px;
-  padding: 1.25rem 2rem;
+  padding: 0rem 2rem;
 
   @media (max-width: 900px) {
     min-height: 90px;
@@ -78,20 +80,5 @@ export const Brand = styled.a`
 `;
 
 export const CtaButton = styled.a`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: .7rem 1.2rem;
-  border-radius: 999px;
-  border: 1px solid rgba(${({ theme }) => theme.COLORS.ACCENT_RGB}, .3);
-  color: ${({ theme }) => theme.COLORS.WHITE};
-  font-size: .875rem;
-  font-weight: 500;
-  text-decoration: none;
-  background: rgba(${({ theme }) => theme.COLORS.ACCENT_RGB}, .12);
-  transition: background .2s ease;
-  &:hover {
-    background: rgba(${({ theme }) => theme.COLORS.ACCENT_RGB}, .24);
-  }
+  ${secondaryAction}
 `;

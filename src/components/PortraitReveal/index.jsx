@@ -67,9 +67,14 @@ export function PortraitReveal({ name }) {
     const move = (event) => {
       if (!desktop.matches || event.pointerType === "touch") return;
       const bounds = element.getBoundingClientRect();
+      // The portrait centers the 500 × 600 SVG viewBox using meet.
+      const scale = Math.min(bounds.width / 500, bounds.height / 600);
+      if (!scale) return;
+      const insetX = (bounds.width - 500 * scale) / 2;
+      const insetY = (bounds.height - 600 * scale) / 2;
       const current = {
-        x: Math.max(0, Math.min(500, (event.clientX - bounds.left) * 500 / bounds.width)),
-        y: Math.max(0, Math.min(600, (event.clientY - bounds.top) * 600 / bounds.height)),
+        x: Math.max(0, Math.min(500, (event.clientX - bounds.left - insetX) / scale)),
+        y: Math.max(0, Math.min(600, (event.clientY - bounds.top - insetY) / scale)),
         time: performance.now(),
       };
       active = true;
