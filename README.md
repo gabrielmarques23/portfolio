@@ -2,13 +2,13 @@
 
 **Desenvolvimento fullstack e interfaces digitais.**
 
-Um portfólio interativo que apresenta meu trabalho por meio de projetos, estudos de caso e uma experiência visual guiada pela rolagem.
+Reuni meus projetos e estudos de caso neste portfólio interativo, com animações que acompanham a rolagem.
 
 ![Página inicial do portfólio com título, retrato e estudos de interface](docs/media/hero.png)
 
 ## A experiência
 
-A composição combina tipografia editorial, superfícies translúcidas e movimento para conectar identidade visual e navegação.
+A página usa tipografia editorial e superfícies translúcidas. Na abertura, o título e os estudos de interface se deslocam conforme a página rola.
 
 ### Movimento na rolagem
 
@@ -18,19 +18,19 @@ A composição combina tipografia editorial, superfícies translúcidas e movime
 
 ![O cursor revela partes da foto sobre o avatar](docs/media/portrait-reveal.gif)
 
-Em dispositivos com mouse, o movimento do cursor revela a fotografia por meio de uma máscara SVG.
+Ao mover o mouse sobre o avatar, o cursor revela a foto. Uma máscara SVG controla essa transição.
 
 ### Exploração de projetos
 
 ![Seleção de projetos e mudança da cena em destaque](docs/media/projetos.gif)
 
-A seleção atualiza a cena, a descrição e a ação do projeto. Cada estudo de caso reúne contexto e capítulos visuais.
+Ao selecionar um projeto, o fundo, a descrição e o botão de acesso ao estudo de caso mudam. Os estudos apresentam o contexto do projeto em capítulos visuais.
 
 ## Projetos em destaque
 
 ### AutoStore
 
-Catálogo de veículos com busca, filtros, detalhes e assistente de IA contextualizado pelos dados do catálogo.
+Catálogo de veículos com busca, filtros e páginas de detalhes. O assistente de IA usa os dados do catálogo para responder às perguntas.
 
 ![Capítulo do estudo de caso AutoStore com o catálogo de veículos](docs/media/autostore-case.png)
 
@@ -44,7 +44,7 @@ Plataforma em desenvolvimento para apoiar atendentes municipais na elaboração 
 
 ### Orbit Workspace e Nexo Studio
 
-Conceitos fictícios que exploram, respectivamente, a organização do trabalho em equipe e a apresentação editorial de um estúdio criativo.
+São dois conceitos fictícios. Orbit Workspace propõe um espaço de trabalho em equipe, enquanto Nexo Studio explora a apresentação editorial dos projetos de um estúdio criativo.
 
 ## Tecnologias e decisões
 
@@ -56,7 +56,7 @@ Conceitos fictícios que exploram, respectivamente, a organização do trabalho 
 | Vite | Desenvolvimento, build e metadados do HTML |
 | Web Animations API | Animações de entrada e transições |
 
-Os conteúdos dos projetos ficam centralizados em `src/data/portfolio.js`. Os estudos de caso compartilham componentes e recebem seus capítulos pelos dados.
+Os textos e os capítulos dos projetos ficam em `src/data/portfolio.js`. Um mesmo componente monta os estudos de caso a partir desses dados.
 
 A interface inclui navegação por teclado, indicação de foco, textos alternativos e suporte à preferência por movimento reduzido.
 
