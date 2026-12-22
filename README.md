@@ -42,10 +42,6 @@ Plataforma em desenvolvimento para apoiar atendentes municipais na elaboração 
 
 [Ver código do Pronto pra Vaga](https://github.com/gabrielmarques23/pronto-pra-vaga)
 
-### Orbit Workspace e Nexo Studio
-
-São dois conceitos fictícios. Orbit Workspace propõe um espaço de trabalho em equipe, enquanto Nexo Studio explora a apresentação editorial dos projetos de um estúdio criativo.
-
 ## Tecnologias e decisões
 
 | Recurso | Aplicação no portfólio |
