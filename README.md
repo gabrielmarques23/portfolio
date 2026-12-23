@@ -1,50 +1,61 @@
-# Portfólio · Gabriel Marques
+# Gabriel Marques · Portfólio
 
-Portfólio pessoal em React 18, Vite e styled-components. Interface editorial com seções claras e escuras, cards de vidro e navegação por âncoras que acompanha a rolagem.
+**Desenvolvimento fullstack e interfaces digitais.**
 
-## Desenvolvimento
+Reuni meus projetos e estudos de caso neste portfólio interativo, com animações que acompanham a rolagem.
 
-```sh
-npm install
-npm run dev
-```
+![Página inicial do portfólio com título, retrato e estudos de interface](docs/media/hero.png)
 
-## Verificações
+## A experiência
 
-```sh
-npm run lint
-npm run build
-npm run preview
-```
+A página usa tipografia editorial e superfícies translúcidas. Na abertura, o título e os estudos de interface se deslocam conforme a página rola.
 
-## Organização
+### Movimento na rolagem
 
-- `src/pages/Details`: composição da página.
-- `src/components`: componentes e estilos locais.
-- `src/data/portfolio.js`: perfil, conteúdo de site/sobre/contato/rodapé, tecnologias, navegação e projetos com seus estudos de caso.
-- `src/components/ProjectCaseStudy`: apresentação compartilhada dos estudos de caso, incluindo abertura, foco e capítulos por rolagem.
-- `src/styles`: tema, estilos globais e superfície compartilhada dos cards.
-- `imagens`: retratos WebP com transparência, foto de perfil e favicon.
-- `public/images/autostore`: capturas reais usadas no estudo de caso.
+![Elementos da abertura se deslocam durante a rolagem](docs/media/hero-scroll.gif)
 
-Projetos usa uma cena ampla com texto à esquerda e cartões verticais à direita. AutoStore abre a seleção com a imagem de marca `brand-scene.jpeg` centralizada ao fundo; **Explorar o AutoStore** abre o estudo de caso completo, com desafio, solução, tecnologias e capítulos visuais. As capturas são imagens estáticas. Orbit Workspace e Nexo Studio usam artes CSS e continuam identificados como conceitos fictícios.
+### Retrato interativo
 
-As setas percorrem os três projetos em ciclo. O fundo, texto, tecnologias e ação correspondem ao projeto selecionado; os dois restantes aparecem na fila. Clicar em um cartão apenas seleciona o projeto. A abertura de detalhes ou estudo de caso acontece pelo CTA. A barra indica a posição na seleção, sem autoplay. Não há navegação por wheel, captura de swipe ou alteração da rolagem vertical nativa.
+![O cursor revela partes da foto sobre o avatar](docs/media/portrait-reveal.gif)
 
-Até 900px, a fila é ocultada e texto, CTA e controles ficam centralizados, com espaço inferior reservado ao Dock. Seleção por teclado e com movimento reduzido é instantânea. No desktop, a fila desloca 270px em 300ms após 10ms; o fundo usa crossfade de 400ms após 100ms. Cliques durante a troca atualizam a seleção e interrompem a animação anterior.
+Ao mover o mouse sobre o avatar, o cursor revela a foto. Uma máscara SVG controla essa transição.
 
-As interações de rolagem usam APIs nativas do navegador e respeitam a preferência por movimento reduzido. O retrato alterna avatar e foto pelo cursor em dispositivos compatíveis. Não há dependência de GSAP nem publicação automática.
+### Exploração de projetos
 
-O perfil informa dois anos de estudos acadêmicos e projetos pessoais, conforme confirmação do proprietário. O destaque fullstack descreve o foco em backend e interfaces; não representa uma contagem de entregas profissionais.
+![Seleção de projetos e mudança da cena em destaque](docs/media/projetos.gif)
 
-## Conteúdo e estudos de caso
+Ao selecionar um projeto, o fundo, a descrição e o botão de acesso ao estudo de caso mudam. Os estudos apresentam o contexto do projeto em capítulos visuais.
 
-Textos, e-mail e links ficam em `src/data/portfolio.js`. Os metadados de `site` também preenchem o HTML no desenvolvimento e no build pelo plugin local em `vite.config.js`.
+## Projetos em destaque
 
-Para adicionar um estudo de caso, inclua `caseStudy` no projeto. O objeto define um `id` único (usado na âncora), textos do cabeçalho, logo opcional, capítulos e textos do rodapé. Os dados de cada imagem incluem `src`, `alt`, `width` e `height`. Desafio, solução, tecnologias e links usam os campos do próprio projeto.
+### AutoStore
 
-O fundo usa `sceneImage` quando configurado, com enquadramento e cor próprios; nos demais projetos, usa a imagem do projeto ou sua arte CSS. O cartão mantém a imagem do projeto ou sua arte CSS. A ação pode ser personalizada em `featured.actionLabel`; os destinos dos estudos de caso continuam definidos por `caseStudy.id`. A seleção é compartilhada com a página para manter âncoras e retorno de foco corretos, inclusive quando um case é aberto diretamente pela URL.
+Catálogo de veículos com busca, filtros e páginas de detalhes. O assistente de IA usa os dados do catálogo para responder às perguntas.
 
-Cada capítulo aceita `layout: "overview"`, `"focus"` ou `"detail"`, um `closeup` opcional e `emphasis: true` para receber mais espaço na rolagem. O progresso do detalhe acompanha o capítulo `focus`, sem depender de seu nome ou posição. Casos sem capítulo `focus` também funcionam. Novos projetos com esse objeto recebem o mesmo botão, fechamento e suporte à âncora, sem condições específicas no componente.
+![Capítulo do estudo de caso AutoStore com o catálogo de veículos](docs/media/autostore-case.png)
 
-A página tem um único `main`, com hero, Sobre, Projetos, estudos de caso e Contato. Cabeçalho, navegação e rodapé global ficam fora dele. O cabeçalho mantém seu espaço original no hero para preservar a composição visual.
+[Ver código do AutoStore](https://github.com/gabrielmarques23/AutoStore)
+
+### Pronto pra Vaga
+
+Plataforma em desenvolvimento para apoiar atendentes municipais na elaboração e revisão de currículos.
+
+[Ver código do Pronto pra Vaga](https://github.com/gabrielmarques23/pronto-pra-vaga)
+
+## Tecnologias e decisões
+
+| Recurso | Aplicação no portfólio |
+| --- | --- |
+| React | Componentes reutilizáveis, estado e gerenciamento de foco |
+| JavaScript | Interações, seleção de projetos e acompanhamento da rolagem |
+| styled-components | Estilos por componente, tema e adaptações de layout |
+| Vite | Desenvolvimento, build e metadados do HTML |
+| Web Animations API | Animações de entrada e transições |
+
+Os textos e os capítulos dos projetos ficam em `src/data/portfolio.js`. Um mesmo componente monta os estudos de caso a partir desses dados.
+
+A interface inclui navegação por teclado, indicação de foco, textos alternativos e suporte à preferência por movimento reduzido.
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/gabriel-marques23) · [GitHub](https://github.com/gabrielmarques23) · [E-mail](mailto:gaab23.outlook@gmail.com)
